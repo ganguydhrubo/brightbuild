@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { DEFAULT_TEMPLATE_ID, localTemplatesData } from "../shared/templates";
+
+const BRIGHTBUILD_TEMPLATE_IDS = new Set(localTemplatesData.map((t) => t.id));
 import { PagefileModeSchema } from "../shared/pagefile_telemetry";
 import {
   isGoogleProviderSetup,
@@ -783,6 +786,13 @@ export function migrateStoredSettings(
     enableAppBlueprint: stored.enableAppBlueprint ?? true,
     // Brightbuild: Claude login (Claude Code) is on by default.
     enableClaudeCodeSubscription: stored.enableClaudeCodeSubscription ?? true,
+    // Brightbuild: only the website starter exists; old Dyad template ids
+    // (next, react-vite-nitro, community templates) fall back to it.
+    selectedTemplateId: BRIGHTBUILD_TEMPLATE_IDS.has(
+      activeSettings.selectedTemplateId,
+    )
+      ? activeSettings.selectedTemplateId
+      : DEFAULT_TEMPLATE_ID,
   };
 }
 

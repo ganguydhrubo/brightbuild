@@ -18,7 +18,10 @@ export async function createFromTemplate({
   templateId?: string;
 }) {
   const settings = readSettings();
-  const templateId = requestedTemplateId ?? settings.selectedTemplateId;
+  const wantedTemplateId = requestedTemplateId ?? settings.selectedTemplateId;
+  // Brightbuild: old Dyad template ids (next, nitro, ...) resolve to the
+  // website starter, so always use the resolved template's id.
+  const templateId = (await getTemplateOrThrow(wantedTemplateId)).id;
 
   if (templateId === "react") {
     const sourceScaffoldPath = path.join(__dirname, "..", "..", "scaffold");
