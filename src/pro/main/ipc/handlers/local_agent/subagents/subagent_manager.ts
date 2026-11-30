@@ -1813,7 +1813,13 @@ async function runModel(
       builtinProviderId: modelInfo.modelClient.builtinProviderId,
       reasoningEffortProviderId:
         modelInfo.modelClient.reasoningEffortProviderId,
-      modelSelection: settings.selectedModel,
+      modelSelection: {
+        ...settings.selectedModel,
+        effortLevel:
+          ("effortLevel" in settings.selectedModel
+            ? settings.selectedModel.effortLevel
+            : undefined) ?? "medium",
+      },
     }),
     system: resolveSubagentSystemPrompt(
       params.persona,
