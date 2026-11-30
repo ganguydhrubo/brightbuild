@@ -1,11 +1,11 @@
-# Brightbuild — Handoff (30 Nov 2026, updated for v1.2.0)
+# Brightbuild — Handoff (30 Nov 2026, updated for v1.3.1)
 
 ## START HERE
 - **What it is:** Brightbuild = Dyad (github.com/dyad-sh/dyad) forked and rebranded into a **free, website-only AI builder** with premium motion (GSAP, Lenis, Motion, Three.js). Windows desktop app (Electron). Owner's rules: no Dyad name, links or Pro anywhere a user can see; fully free; websites only. Owner talks in Bengali.
 - **Repo (public):** https://github.com/ganguydhrubo/brightbuild (branch `main`, gh account `ganguydhrubo`)
 - **Local folder:** `C:\Users\Dhrubo\claude code\dyad-src`
 - **Downloads:** `https://github.com/ganguydhrubo/brightbuild/releases/download/v<version>/Brightbuild-Setup.exe`
-  - v1.2.0 = current (free, no Dyad, plan logins). The build was started 30 Nov (run 46362912738). Check it finished and the release has the exe + RELEASES + .nupkg.
+  - v1.3.1 = current (released 30 Nov, CI passed). v1.3.0 = journey UI + Velora. v1.2.1 = template-id fix. v1.2.0 = free, no Dyad, plan logins.
   - v1.1.0 = website-only, but still showed Dyad templates/links/Pro. v1.0.0 = rebrand only.
 - Not code-signed → SmartScreen: More info → Run anyway.
 - **Commit identity:** Dhrubojyoti Gangopadhyay <gangulydhrubo@gmail.com>, no Co-Authored-By line.
@@ -46,7 +46,42 @@ Website-only system prompt; motion starter in `scaffold/` (gsap, lenis, motion, 
   - "Use Claude login": local Claude Code CLI login. `enableClaudeCodeSubscription` now defaults to true.
 - Generated sites get `<MadeWithBrightbuild />` (scaffold `src/components/made-with-brightbuild.tsx`). The AI adds it to older projects too.
 
+### v1.2.1 — template fix
+"Template next has no GitHub URL": old saved template ids now fall back to the website starter (`createFromTemplate.ts` uses the resolved id; `schemas.ts` normalises `selectedTemplateId` to a known template).
+
+### v1.3.0 — dead-simple journey (owner: prompt → preview → change → Go Live, gamified, no code)
+- `src/components/chat/WebsiteJourney.tsx` (mounted in `ChatPanel.tsx`):
+  - `WebsiteJourney` is a 4-step bar (Describe, Preview, Polish with a change count, Go Live). It has a progress bar, a pulse on the current step, toasts with a confetti burst on the first draft and on going live, and a Go Live button that opens the publish tab.
+  - `QuickChanges` shows one-tap prompt chips above the chat box.
+- Preview tabs are now only Preview and Go Live (`PreviewToolbar.tsx` TAB_ORDER).
+- Removed: terminal button, uncommitted-files banner (`ChatHeader.tsx`) and the Build/Ask/Plan picker (`ChatInputControls.tsx`).
+- Chat mode is always `local-agent` (`schemas.ts` normalisation).
+- Sites folder `~/dyad-apps` → `~/brightbuild-sites`. `paths.ts` moves the old folder once; app paths are relative, so old sites keep working. The `.dyad/` folder inside each site is kept on purpose: it is wired into many internals.
+- Velora SaaS template:
+  - Fork: ganguydhrubo/velora-ui (MIT, Next.js).
+  - Ported to React + Vite + Tailwind v4 as a complete project in `scaffold-templates/velora/`. It has Home, Pricing, About and Contact pages, 23 effects, the example brand "Nimbus", and LICENSE-VELORA.md (must keep).
+  - Registered in `src/shared/templates.ts` (`BRIGHTBUILD_OVERLAY_TEMPLATE_IDS`).
+  - `createFromTemplate.ts` copies a bundled template folder as-is if it has a package.json; otherwise it lays it over `scaffold/`.
+  - Forge packages it because `/scaffold*` is not ignored.
+
+### v1.3.1 — ready-made effects (fewer tokens, better sites)
+- `scaffold/src/components/magicui/` has 28 Magic UI components and `scaffold/src/components/animata/` has 13 Animata components (both MIT; `scaffold/THIRD_PARTY_LICENSES.md` must be kept).
+- Keyframes are in `scaffold/tailwind.config.ts`. New dependency: `cobe` (globe).
+- They are listed in `scaffold/AI_RULES.md` ("Ready-made effects"), and `WEBSITE_ONLY_PROMPT` tells the AI to use them first.
+
+### GitHub template research (30 Nov)
+- The best-looking "award" repos have **no licence** (adrianhajdin, codebucks27, Fullstack-Empire, cruip), so they must not be used.
+- The MIT ones are Next.js or component libraries.
+- Usable MIT sources: Magic UI, Motion Primitives (not added yet), Animata, Velora, drei, r3f-scroll-rig.
+- React Bits has an unclear licence, so skip it.
+
 ## Not done / next steps
+0. Hand-test v1.3.1 in the real app:
+   - The journey bar and its celebrations.
+   - The quick-change chips.
+   - Creating a site from the Velora template (pnpm may need build approvals; the runtime writes `allowBuilds`).
+   - The old-folder move on a machine that has `~/dyad-apps`.
+   - CI reported no type errors in the changed files. The tests in PreviewToolbar/ChatPanel that expect the old tabs will fail; they are not run in CI.
 1. **Hand-test v1.2.0:**
    - Install it.
    - Settings: Sign in with ChatGPT (Plus), and the Claude login.
