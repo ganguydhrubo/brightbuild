@@ -85,10 +85,94 @@ export default {
             height: "0",
           },
         },
+        // --- Magic UI (src/components/magicui) ---
+        aurora: {
+          "0%": { backgroundPosition: "0% 50%", transform: "rotate(-5deg) scale(0.9)" },
+          "25%": { backgroundPosition: "50% 100%", transform: "rotate(5deg) scale(1.1)" },
+          "50%": { backgroundPosition: "100% 50%", transform: "rotate(-3deg) scale(0.95)" },
+          "75%": { backgroundPosition: "50% 0%", transform: "rotate(3deg) scale(1.05)" },
+          "100%": { backgroundPosition: "0% 50%", transform: "rotate(-5deg) scale(0.9)" },
+        },
+        meteor: {
+          "0%": { transform: "rotate(var(--angle)) translateX(0)", opacity: "1" },
+          "70%": { opacity: "1" },
+          "100%": { transform: "rotate(var(--angle)) translateX(-500px)", opacity: "0" },
+        },
+        "shimmer-slide": {
+          to: { transform: "translate(calc(100cqw - 100%), 0)" },
+        },
+        "spin-around": {
+          "0%": { transform: "translateZ(0) rotate(0)" },
+          "15%, 35%": { transform: "translateZ(0) rotate(90deg)" },
+          "65%, 85%": { transform: "translateZ(0) rotate(270deg)" },
+          "100%": { transform: "translateZ(0) rotate(360deg)" },
+        },
+        "shiny-text": {
+          "0%, 90%, 100%": { backgroundPosition: "calc(-100% - var(--shiny-width)) 0" },
+          "30%, 60%": { backgroundPosition: "calc(100% + var(--shiny-width)) 0" },
+        },
+        gradient: {
+          to: { backgroundPosition: "var(--bg-size, 300%) 0" },
+        },
+        orbit: {
+          "0%": {
+            transform:
+              "rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg))",
+          },
+          "100%": {
+            transform:
+              "rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg))",
+          },
+        },
+        "blink-cursor": {
+          "0%, 49%": { opacity: "1" },
+          "50%, 100%": { opacity: "0" },
+        },
+        shine: {
+          "0%": { backgroundPosition: "0% 0%" },
+          "50%": { backgroundPosition: "100% 100%" },
+          to: { backgroundPosition: "0% 0%" },
+        },
+        rainbow: {
+          "0%": { backgroundPosition: "0%" },
+          "100%": { backgroundPosition: "200%" },
+        },
+        // --- Animata (src/components/animata) ---
+        "pop-blob": {
+          "0%": { transform: "scale(1)" },
+          "33%": { transform: "scale(1.2)" },
+          "66%": { transform: "scale(0.8)" },
+          "100%": { transform: "scale(1)" },
+        },
+        "reveal-up": {
+          "0%": { opacity: "0", transform: "translateY(80%)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "reveal-down": {
+          "0%": { opacity: "0", transform: "translateY(-80%)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "content-blur": {
+          "0%": { filter: "blur(0.3rem)" },
+          "100%": { filter: "blur(0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        // --- Magic UI ---
+        aurora: "aurora 8s ease-in-out infinite alternate",
+        meteor: "meteor 5s linear infinite",
+        "shimmer-slide": "shimmer-slide var(--speed) ease-in-out infinite alternate",
+        "spin-around": "spin-around calc(var(--speed) * 2) infinite linear",
+        "shiny-text": "shiny-text 8s infinite",
+        gradient: "gradient 8s linear infinite",
+        orbit: "orbit calc(var(--duration)*1s) linear infinite",
+        "blink-cursor": "blink-cursor 1.2s step-end infinite",
+        shine: "shine var(--duration) infinite linear",
+        rainbow: "rainbow var(--speed, 2s) infinite linear",
+        // --- Animata ---
+        "pop-blob": "pop-blob 4s infinite",
       },
     },
   },

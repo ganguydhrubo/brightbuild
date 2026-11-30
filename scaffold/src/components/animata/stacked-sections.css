@@ -1,0 +1,4 @@
+/* Ported from Animata (MIT, Copyright (c) Animata). */
+[data-stacked-content][data-stacked-covered] {
+  transform-origin: 50% 0%;
+}
