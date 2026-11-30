@@ -23,11 +23,10 @@ import { useScrollAndNavigateTo } from "@/hooks/useScrollAndNavigateTo";
 import logo from "../../assets/logo.svg";
 // @ts-ignore
 import openrouterLogo from "../../assets/ai-logos/openrouter-logo.png";
-import { SetupDyadProButton } from "./ProBanner";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSubscriptionAccount } from "@/hooks/useSubscriptionAccount";
 import { useSettings } from "@/hooks/useSettings";
-import { isDyadProEnabled } from "@/lib/schemas";
+import { isDyadEngineEnabled } from "@/lib/schemas";
 import { queryKeys } from "@/lib/queryKeys";
 import { ProviderIcon } from "./ProviderIcon";
 
@@ -44,7 +43,7 @@ export function SetupBanner({
   const client = useQueryClient();
   const subscription = useSubscriptionAccount();
   const { settings } = useSettings();
-  const hasPro = settings && isDyadProEnabled(settings);
+  const hasPro = settings && isDyadEngineEnabled(settings);
   const connection = useMutation({
     mutationFn: (cancel: boolean) =>
       cancel
@@ -78,11 +77,11 @@ export function SetupBanner({
       params: { provider: "openrouter" },
     });
   };
-  const handleDyadProSetupClick = () => {
-    posthog.capture("setup-flow:ai-provider-setup:dyad:click");
-    ipc.system.openExternalUrl(
-      "https://academy.dyad.sh/redirect-to-checkout?trialCode=7PRO30&utm_source=dyad-app&utm_medium=app&utm_campaign=setup-dialog-v2",
-    );
+  const handleGeminiSetupClick = () => {
+    navigate({
+      to: providerSettingsRoute.id,
+      params: { provider: "google" },
+    });
   };
 
   const handleOtherProvidersClick = () => {
@@ -144,30 +143,30 @@ export function SetupBanner({
 
         <button
           type="button"
-          onClick={handleDyadProSetupClick}
+          onClick={handleGeminiSetupClick}
           className="mt-5 flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg border border-primary/45 bg-primary/8 p-4 text-left transition-colors hover:bg-primary/12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:bg-primary/15 dark:hover:bg-primary/20"
         >
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10">
-              <img src={logo} alt="Brightbuild Logo" className="size-6" />
+              <ProviderIcon providerId="google" className="size-6" />
             </div>
             <div className="min-w-0">
               <h3 className="text-lg font-semibold text-primary">
-                Start free Dyad Pro trial
+                Use Google Gemini for free
               </h3>
               <p className="mt-0.5 text-sm text-muted-foreground">
-                No API keys. Access leading models instantly.
+                Get a free API key from Google AI Studio and paste it in.
               </p>
             </div>
           </div>
           <Button as="span" size="sm" className="shrink-0">
-            Start
+            Set up
           </Button>
         </button>
 
         <div className="mt-4">
           <p className="mb-2 text-sm font-medium text-muted-foreground">
-            Or use your own subscription or API key
+            Or use another AI provider
           </p>
           <button
             type="button"
@@ -225,7 +224,7 @@ export function SetupBanner({
           </div>
           {!settings && (
             <p className="mt-2 text-xs text-muted-foreground">
-              Checking Dyad Pro status…
+              Loading…
             </p>
           )}
           {subscription.data?.pending && (
@@ -260,26 +259,6 @@ export function SetupBanner({
           )}
         </div>
 
-        <div className="mt-4 flex w-full flex-col items-center justify-around gap-2 text-xs sm:flex-row">
-          <SetupDyadProButton />
-          <button
-            type="button"
-            onClick={() => {
-              ipc.system.openExternalUrl(
-                "https://www.youtube.com/watch?v=rgdNoHLaRN4",
-              );
-            }}
-            className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-muted-foreground transition-colors hover:text-primary hover:underline"
-          >
-            <span className="inline-flex h-3.5 w-4 items-center justify-center rounded-[3px] bg-red-600 text-white">
-              <Play
-                aria-hidden="true"
-                className="ml-0.5 size-2 fill-current stroke-current"
-              />
-            </span>
-            Watch the walkthrough
-          </button>
-        </div>
       </div>
     </>
   );

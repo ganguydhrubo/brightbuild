@@ -7,14 +7,14 @@ export const SUBSCRIPTION_BILLING_ERRORS = {
     message:
       "You're out of Brightbuild credits. Add credits to continue using Pro features.",
     action: "Get more credits",
-    url: "https://academy.dyad.sh/subscription",
+    url: "https://github.com/ganguydhrubo/brightbuild#readme",
   },
   KEY_REJECTED: {
-    title: "Your Dyad Pro key was rejected",
+    title: "Your Brightbuild Pro key was rejected",
     description: "Get your current Pro key.",
-    message: "Your Dyad Pro key was rejected. Get your current Pro key.",
+    message: "Your Brightbuild Pro key was rejected. Get your current Pro key.",
     action: "Open membership portal",
-    url: "https://academy.dyad.sh",
+    url: "https://github.com/ganguydhrubo/brightbuild#readme",
   },
 } as const;
 

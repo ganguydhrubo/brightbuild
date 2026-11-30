@@ -56,8 +56,7 @@ export function ClaudeCodeSubscriptionMenu({
               <Info className="size-3.5" />
             </TooltipTrigger>
             <TooltipContent>
-              Claude subscription limits apply. Pro Agent also uses Brightbuild
-              credits.
+              Your Claude plan's usage limits apply.
             </TooltipContent>
           </Tooltip>
         </DropdownMenuLabel>

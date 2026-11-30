@@ -36,10 +36,12 @@ jobs:
           ls -R out/make | head -50
           mkdir dist-release
           cp out/make/squirrel.windows/x64/*Setup.exe dist-release/Brightbuild-Setup.exe
+          cp out/make/squirrel.windows/x64/RELEASES dist-release/
+          cp out/make/squirrel.windows/x64/*.nupkg dist-release/
       - uses: actions/upload-artifact@v6
         with:
           name: Brightbuild-Setup
-          path: dist-release/Brightbuild-Setup.exe
+          path: dist-release/
       - name: Publish GitHub release
         shell: bash
         env:
@@ -48,7 +50,7 @@ jobs:
           VERSION=$(node -p "require('./package.json').version")
           TAG="v$VERSION"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist-release/Brightbuild-Setup.exe --clobber
+            gh release upload "$TAG" dist-release/* --clobber
           else
-            gh release create "$TAG" dist-release/Brightbuild-Setup.exe --title "Brightbuild $VERSION" --notes "Windows installer. Download Brightbuild-Setup.exe and run it. The installer is not code-signed yet, so Windows SmartScreen may show a warning: click More info, then Run anyway."
+            gh release create "$TAG" dist-release/* --title "Brightbuild $VERSION" --notes "Windows installer. Download Brightbuild-Setup.exe and run it. The installer is not code-signed yet, so Windows SmartScreen may show a warning: click More info, then Run anyway."
           fi

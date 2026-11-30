@@ -4,7 +4,7 @@ import { z } from "zod";
 import log from "electron-log";
 import type { LanguageModelV3Usage } from "@ai-sdk/provider";
 import { readSettings } from "@/main/settings";
-import { isDyadProEnabled } from "@/lib/schemas";
+import { isDyadEngineEnabled } from "@/lib/schemas";
 import { getDyadEngineBaseUrl } from "@/ipc/utils/dyad_engine_url";
 import { DyadError, DyadErrorKind } from "@/errors/dyad_error";
 import type { SubscriptionTokens } from "@/lib/subscriptionUsage";
@@ -57,13 +57,13 @@ export async function startExternalModelUsage(
   if (
     billing.connection === "subscription" &&
     settings &&
-    !isDyadProEnabled(settings)
+    !isDyadEngineEnabled(settings)
   )
     return undefined;
   const key = apiKey ?? settings?.providerSettings?.auto?.apiKey?.value;
   if (!key)
     throw new DyadError(
-      "Add your Dyad Pro key before using Pro with an external model.",
+      "Add your Brightbuild Pro key before using Pro with an external model.",
       DyadErrorKind.Auth,
     );
   if (!consumeExternalModelAdmission(admission, key))

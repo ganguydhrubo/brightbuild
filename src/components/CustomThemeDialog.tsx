@@ -28,7 +28,7 @@ export function CustomThemeDialog({
   onOpenChange,
   onThemeCreated,
 }: CustomThemeDialogProps) {
-  const [activeTab, setActiveTab] = useState<"manual" | "ai">("ai");
+  const [activeTab, setActiveTab] = useState<"manual" | "ai">("manual");
 
   // Manual tab state
   const [manualName, setManualName] = useState("");
@@ -49,7 +49,7 @@ export function CustomThemeDialog({
     setAiName("");
     setAiDescription("");
     setAiGeneratedPrompt("");
-    setActiveTab("ai");
+    setActiveTab("manual");
   }, []);
 
   const handleClose = useCallback(async () => {
@@ -121,11 +121,8 @@ export function CustomThemeDialog({
           onValueChange={(v) => setActiveTab(v as "manual" | "ai")}
           className="mt-4"
         >
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="ai" className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4" />
-              AI-Powered Generator
-            </TabsTrigger>
+          {/* Brightbuild: AI theme generator needs a paid cloud service. */}
+          <TabsList className="grid w-full grid-cols-1">
             <TabsTrigger value="manual" className="flex items-center gap-2">
               <PenLine className="h-4 w-4" />
               Manual Configuration

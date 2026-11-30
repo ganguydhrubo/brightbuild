@@ -5,7 +5,7 @@ import { createTypedHandler } from "./base";
 import { freeModelQuotaContracts } from "../types/free_model_quota";
 import { readSettings } from "@/main/settings";
 import { DyadError, DyadErrorKind } from "@/errors/dyad_error";
-import { isDyadProEnabled } from "@/lib/schemas";
+import { isDyadEngineEnabled } from "@/lib/schemas";
 import { getDyadEngineBaseUrl } from "../utils/dyad_engine_url";
 
 const logger = log.scope("free_model_quota_handlers");
@@ -28,9 +28,9 @@ export async function getFreeModelQuotaStatus() {
   const settings = readSettings();
   const apiKey = settings.providerSettings?.auto?.apiKey?.value;
 
-  if (!settings.enableDyadPro || !isDyadProEnabled(settings) || !apiKey) {
+  if (!settings.enableDyadPro || !isDyadEngineEnabled(settings) || !apiKey) {
     throw new DyadError(
-      "Dyad Pro must be enabled to check free model quota.",
+      "Brightbuild Pro must be enabled to check free model quota.",
       DyadErrorKind.Auth,
     );
   }
@@ -47,7 +47,7 @@ export async function getFreeModelQuotaStatus() {
   } catch (error) {
     logger.warn("Failed to fetch free model quota.", error);
     throw new DyadError(
-      "Unable to fetch Dyad Free quota.",
+      "Unable to fetch Brightbuild Free quota.",
       DyadErrorKind.External,
     );
   }
@@ -60,7 +60,7 @@ export async function getFreeModelQuotaStatus() {
       `Failed to fetch free model quota. Status: ${response.status}. Body: ${errorSummary}`,
     );
     throw new DyadError(
-      "Unable to fetch Dyad Free quota.",
+      "Unable to fetch Brightbuild Free quota.",
       response.status === 401 || response.status === 403
         ? DyadErrorKind.Auth
         : DyadErrorKind.External,

@@ -34,10 +34,12 @@ export default function MediaPage() {
           </h1>
           <div className="flex items-center gap-2">
             <ImageGenerationProgressButton />
-            <Button onClick={() => setImageGeneratorOpen(true)}>
-              <ImagePlus className="mr-2 h-4 w-4" />
-              Generate Image
-            </Button>
+            {false && (
+              <Button onClick={() => setImageGeneratorOpen(true)}>
+                <ImagePlus className="mr-2 h-4 w-4" />
+                Generate Image
+              </Button>
+            )}
           </div>
         </div>
 

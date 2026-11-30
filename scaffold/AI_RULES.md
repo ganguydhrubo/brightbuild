@@ -16,3 +16,4 @@
 - Fully responsive (375 / 768 / 1440). Respect prefers-reduced-motion.
 - Real copy, real Unsplash images with alt text, sticky nav with mobile menu, proper footer.
 - shadcn/ui components and lucide-react icons are available when useful.
+- Keep the <MadeWithBrightbuild /> badge (src/components/made-with-brightbuild.tsx) at the very bottom of the footer on every page.

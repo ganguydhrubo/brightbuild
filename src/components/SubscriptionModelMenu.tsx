@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useSubscriptionAccount } from "@/hooks/useSubscriptionAccount";
 import { useSettings } from "@/hooks/useSettings";
-import { isDyadProEnabled } from "@/lib/schemas";
+import { isDyadEngineEnabled } from "@/lib/schemas";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ChevronRight, Unplug } from "lucide-react";
 import { Badge } from "./ui/badge";
@@ -35,7 +35,7 @@ export function SubscriptionModelMenu({ children }: { children?: ReactNode }) {
     mutationFn: (checked: boolean) =>
       updateSettings({ chatgptFastMode: checked }),
   });
-  const hasPro = settings && isDyadProEnabled(settings);
+  const hasPro = settings && isDyadEngineEnabled(settings);
   const action = useMutation({
     onMutate: () => fastMode.reset(),
     mutationFn: (kind: "connect" | "disconnect") =>
@@ -122,12 +122,12 @@ export function SubscriptionModelMenu({ children }: { children?: ReactNode }) {
       {(!settings || status.data?.credentialError || hasPro) && (
         <p className="px-2 py-2 text-sm text-muted-foreground">
           {!settings
-            ? "Checking Dyad Pro status…"
+            ? "Loading…"
             : status.data?.credentialError
               ? "Your saved ChatGPT connection could not be opened. Disconnect it to clear the saved connection, then reconnect or use your OpenAI API key."
               : connected
                 ? "Get up to 5× usage with your ChatGPT subscription."
-                : "Get up to 5x usage with Pro credits by connecting your ChatGPT subscription"}
+                : "Sign in with your ChatGPT plan to use it here."}
         </p>
       )}
       {settings && !hasPro && !canDisconnect && (

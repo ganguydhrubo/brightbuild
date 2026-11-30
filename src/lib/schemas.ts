@@ -781,10 +781,21 @@ export function migrateStoredSettings(
       stored.enableChatEventNotifications ??
       stored.enableChatCompletionNotifications,
     enableAppBlueprint: stored.enableAppBlueprint ?? true,
+    // Brightbuild: Claude login (Claude Code) is on by default.
+    enableClaudeCodeSubscription: stored.enableClaudeCodeSubscription ?? true,
   };
 }
 
-export function isDyadProEnabled(settings: UserSettings): boolean {
+/**
+ * Brightbuild: free and open source, so every feature is unlocked.
+ * Features that need Brightbuild's paid cloud engine use isDyadEngineEnabled instead.
+ */
+export function isDyadProEnabled(_settings: UserSettings): boolean {
+  return true;
+}
+
+/** True only when a real Brightbuild Pro key is set up (Brightbuild's paid cloud engine). */
+export function isDyadEngineEnabled(settings: UserSettings): boolean {
   return settings.enableDyadPro === true && hasDyadProKey(settings);
 }
 

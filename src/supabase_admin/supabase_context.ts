@@ -106,7 +106,7 @@ export async function getPublishableKey({
   // generated client as `undefined`.
   if (!publishableKey?.api_key) {
     throw new DyadError(
-      "Brightbuild couldn't find a publishable key for this Supabase project. It may be paused or connected through the wrong Supabase account. Resume the project in Supabase, or reconnect the correct project in Brightbuild. See https://dyad.sh/docs/integrations/supabase#no-publishable-keys",
+      "Brightbuild couldn't find a publishable key for this Supabase project. It may be paused or connected through the wrong Supabase account. Resume the project in Supabase, or reconnect the correct project in Brightbuild. See https://github.com/ganguydhrubo/brightbuild#readme",
       DyadErrorKind.NotFound,
     );
   }

@@ -78,11 +78,11 @@ interface LinkedGitHubRepo {
 function GitHubTroubleshootingLink({ className = "" }: { className?: string }) {
   return (
     <a
-      href="https://www.dyad.sh/docs/integrations/github#troubleshooting"
+      href="https://github.com/ganguydhrubo/brightbuild#readme"
       onClick={(event) => {
         event.preventDefault();
         ipc.system.openExternalUrl(
-          "https://www.dyad.sh/docs/integrations/github#troubleshooting",
+          "https://github.com/ganguydhrubo/brightbuild#readme",
         );
       }}
       className={`cursor-pointer text-blue-600 hover:underline dark:text-blue-400 ${className}`}

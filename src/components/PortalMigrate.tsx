@@ -12,6 +12,8 @@ interface PortalMigrateProps {
 }
 
 export const PortalMigrate = ({ appId }: PortalMigrateProps) => {
+  // Brightbuild: free and open source, no paid upsells.
+  return null;
   const [output, setOutput] = useState<string>("");
   const { refreshVersions } = useVersions(appId);
 
@@ -41,7 +43,7 @@ export const PortalMigrate = ({ appId }: PortalMigrateProps) => {
 
   const openDocs = () => {
     ipc.system.openExternalUrl(
-      "https://www.dyad.sh/docs/templates/portal#create-a-database-migration",
+      "https://github.com/ganguydhrubo/brightbuild#readme",
     );
   };
 

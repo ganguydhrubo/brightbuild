@@ -193,19 +193,6 @@ export default function HomePage() {
                 variant="outline"
                 size="sm"
               />
-              {!hasDyadProApiKey && (
-                <Button
-                  size="sm"
-                  onClick={() =>
-                    ipc.system.openExternalUrl(
-                      "https://www.dyad.sh/pro?utm_source=dyad-app&utm_medium=app&utm_campaign=home-upgrade-to-pro",
-                    )
-                  }
-                >
-                  <Sparkles aria-hidden="true" />
-                  Upgrade to Pro
-                </Button>
-              )}
             </div>
           </div>
           <HomeChatInput

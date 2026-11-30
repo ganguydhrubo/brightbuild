@@ -664,15 +664,7 @@ export async function onReady() {
 
   logger.info("Auto-update enabled=", settings.enableAutoUpdate);
   if (settings.enableAutoUpdate) {
-    // Technically we could just pass the releaseChannel directly to the host,
-    // but this is more explicit and falls back to stable if there's an unknown
-    // release channel.
-    const postfix = settings.releaseChannel === "beta" ? "beta" : "stable";
-    const host = `https://api.dyad.sh/v1/update/${postfix}`;
-    logger.info("Auto-update release channel=", postfix);
-    // update-electron-app logs updater errors at info level, which the
-    // warn-filtered bug-report logs drop — leaving only the orphaned stack
-    // trace tail. Log at error level and record for debug bundles.
+    // Brightbuild: updates come from our own GitHub releases.
     autoUpdater.on("error", (error) => {
       logger.error("Auto-updater error:", error);
       recordUpdaterError(error);
@@ -682,8 +674,7 @@ export async function onReady() {
       updateInterval: "60 minutes",
       updateSource: {
         type: UpdateSourceType.ElectronPublicUpdateService,
-        repo: "dyad-sh/dyad",
-        host,
+        repo: "ganguydhrubo/brightbuild",
       },
     }); // additional configuration options available
   }
@@ -1632,7 +1623,7 @@ async function handleDeepLinkReturn(url: string) {
         apiKey,
       });
     } catch (error) {
-      showDeepLinkSettingsError("save Dyad Pro settings", error);
+      showDeepLinkSettingsError("save Brightbuild Pro settings", error);
       return;
     }
     // Send message to renderer to trigger re-render

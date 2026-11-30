@@ -71,7 +71,7 @@ function validateAudioTranscriptionRequest(input: TranscribeAudioParams) {
 function getSubscriptionStatusUrl() {
   return (
     process.env.DYAD_SUBSCRIPTION_STATUS_URL ??
-    "https://academy.dyad.sh/api/desktop/subscription-status"
+    "https://github.com/ganguydhrubo/brightbuild#readme"
   );
 }
 
@@ -138,7 +138,7 @@ export function registerProHandlers() {
 
     if (!apiKey) {
       // Expected state for non-Pro users; not an error.
-      logger.debug("LLM Gateway API key (Dyad Pro) is not configured.");
+      logger.debug("LLM Gateway API key (Brightbuild Pro) is not configured.");
       return null;
     }
 
@@ -216,7 +216,7 @@ export function registerProHandlers() {
 
       if (!apiKey || !settings.enableDyadPro) {
         throw new DyadError(
-          "Dyad Pro is not enabled. Voice-to-text requires a Pro subscription.",
+          "Voice-to-text is not available in Brightbuild yet.",
           DyadErrorKind.Auth,
         );
       }

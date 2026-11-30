@@ -174,8 +174,8 @@ export interface AgentContext {
   /** Whether the last completed pre-commit run passed. */
   preCommitLastRunPassed?: boolean;
   /**
-   * If true, the user has Dyad Pro enabled.
-   * Engine-dependent tools require this to access the Dyad Pro API.
+   * If true, the user has Brightbuild Pro enabled.
+   * Engine-dependent tools require this to access the Brightbuild Pro API.
    */
   isDyadPro: boolean;
   /** The durable child thread currently executing this tool, if any. */
@@ -212,7 +212,7 @@ export interface AgentContext {
   /** Whether run_type_checks accepts no paths and reports the whole project. */
   runTypeScriptForWholeProject?: boolean;
   /**
-   * If true, this turn is using a Dyad Free model. Some Pro-enabled
+   * If true, this turn is using a Brightbuild Free model. Some Pro-enabled
    * conveniences, such as MCP auto-approval, should stay disabled.
    */
   freeModelMode?: boolean;
@@ -538,7 +538,7 @@ export interface ToolDefinition<T = any> {
    */
   readonly requiresBlueprintApproval?: boolean;
   /**
-   * If true, this tool calls a Dyad Engine endpoint outside the main model
+   * If true, this tool calls a Brightbuild Engine endpoint outside the main model
    * generation endpoint.
    */
   readonly usesEngineEndpoint?: boolean;

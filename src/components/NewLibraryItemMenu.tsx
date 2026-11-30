@@ -31,10 +31,13 @@ export function NewLibraryItemMenu({
           <Palette className="mr-2 h-4 w-4" />
           New Theme
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={onNewImage}>
-          <ImagePlus className="mr-2 h-4 w-4" />
-          Generate Image
-        </DropdownMenuItem>
+        {/* Brightbuild: AI image generation needs a paid cloud service. */}
+        {false && (
+          <DropdownMenuItem onClick={onNewImage}>
+            <ImagePlus className="mr-2 h-4 w-4" />
+            Generate Image
+          </DropdownMenuItem>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

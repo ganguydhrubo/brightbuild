@@ -109,7 +109,7 @@ export const codeSearchTool: ToolDefinition<CodeSearchArgs> = {
   // Route root discovery through the Explorer sub-agent whenever it is
   // available. Inside Explorer, retain code_search as a fallback unless the
   // compiler-backed exploration surface is ready.
-  isEnabled: (ctx) => ctx.isDyadPro,
+  isEnabled: () => false, // Brightbuild: needs Brightbuild cloud engine
   isDiscoverable: (ctx) => {
     if (!ctx.subagentThreadId && ctx.canUseExplorerSubagent) return false;
 

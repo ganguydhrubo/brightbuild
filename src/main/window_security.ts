@@ -4,10 +4,8 @@ import type {
   WindowOpenHandlerResponse,
 } from "electron";
 
-const RELEASE_NOTES_ORIGINS = new Set([
-  "https://dyad.sh",
-  "https://www.dyad.sh",
-]);
+// Brightbuild: no third-party release-notes windows.
+const RELEASE_NOTES_ORIGINS = new Set<string>([]);
 const RESERVED_FRAME_NAMES = new Set([
   "_parent",
   "_self",

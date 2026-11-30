@@ -44,10 +44,11 @@ import { ScreenshotField } from "./ScreenshotField";
 import { ReportDisclosures } from "./ReportDisclosures";
 import { ScreenshotCaptureBar } from "./ScreenshotCaptureBar";
 
-const UPLOAD_URL_ENDPOINT = "https://upload-logs.dyad.sh/generate-upload-url";
+// Brightbuild: nothing is uploaded to third-party servers.
+const UPLOAD_URL_ENDPOINT = "";
 
 /**
- * The service that signs screenshot uploads (dyad-sh/dyad-image-uploader).
+ * The service that signs screenshot uploads (disabled in Brightbuild).
  * Separate from the chat-session uploader above: that one holds private
  * data, this one writes to a public bucket. The default is the Cloud Run
  * address until the service gets a real hostname. Overridable at build time
@@ -57,8 +58,7 @@ const UPLOAD_URL_ENDPOINT = "https://upload-logs.dyad.sh/generate-upload-url";
 const IMAGE_UPLOAD_SERVICE_ORIGIN =
   // tsconfig.app.json does not load vite/client, so `env` is untyped here.
   (import.meta as { env?: Record<string, string | undefined> }).env
-    ?.VITE_IMAGE_UPLOAD_SERVICE_ORIGIN ||
-  "https://dyad-image-uploader-git-697714312563.us-west1.run.app";
+    ?.VITE_IMAGE_UPLOAD_SERVICE_ORIGIN || "";
 const SCREENSHOT_UPLOAD_URL_ENDPOINT = `${IMAGE_UPLOAD_SERVICE_ORIGIN}/generate-screenshot-upload-url`;
 
 /**
@@ -236,7 +236,7 @@ export function HelpDialog() {
   const [description, setDescription] = useState("");
   const [atCap, setAtCap] = useState(false);
   const [includeSystemInfo, setIncludeSystemInfo] = useState(true);
-  const [includeSession, setIncludeSession] = useState(true);
+  const [includeSession, setIncludeSession] = useState(false);
   const [includeCrashDumps, setIncludeCrashDumps] = useState(true);
 
   // Shown in the disclosures, and sent as-is: the reporter agrees to what
@@ -365,7 +365,7 @@ export function HelpDialog() {
     setDescription("");
     setAtCap(false);
     setIncludeSystemInfo(true);
-    setIncludeSession(true);
+    setIncludeSession(false);
     setIncludeCrashDumps(true);
     setSessionChatId(null);
     setFormDebugInfo(null);
@@ -906,9 +906,10 @@ export function HelpDialog() {
   const handleSubmit = () => {
     const report: OutgoingReport = {
       description,
-      screenshot: screenshot ?? { status: "declined" },
+      // Brightbuild: screenshots and sessions stay on this computer.
+      screenshot: { status: "declined" },
       includeSystemInfo,
-      includeSession: includeSession && sessionChatId != null,
+      includeSession: false,
       includeCrashDumps,
       chatId: sessionChatId ?? null,
       bundle: debugBundle,
@@ -1148,26 +1149,17 @@ export function HelpDialog() {
       </DialogHeader>
       <DialogDescription>{t("home:help.helpOptions")}</DialogDescription>
       <div className="flex flex-col w-full mt-4 space-y-5">
-        {isDyadProUser ? (
-          <Button
-            variant="default"
-            onClick={() => setIsHelpBotOpen(true)}
-            className="w-full py-6 border-primary/50 shadow-sm shadow-primary/10 transition-all hover:shadow-md hover:shadow-primary/15"
-          >
-            <SparklesIcon className="mr-2 h-5 w-5" /> Chat with Brightbuild help bot
-            (Pro)
-          </Button>
-        ) : (
-          <Button
-            variant="outline"
-            onClick={() =>
-              ipc.system.openExternalUrl("https://www.dyad.sh/docs")
-            }
-            className="w-full py-6 bg-(--background-lightest)"
-          >
-            <BookOpenIcon className="mr-2 h-5 w-5" /> {t("home:help.openDocs")}
-          </Button>
-        )}
+        <Button
+          variant="outline"
+          onClick={() =>
+            ipc.system.openExternalUrl(
+              "https://github.com/ganguydhrubo/brightbuild#readme",
+            )
+          }
+          className="w-full py-6 bg-(--background-lightest)"
+        >
+          <BookOpenIcon className="mr-2 h-5 w-5" /> {t("home:help.openDocs")}
+        </Button>
 
         <div className="flex items-center gap-3">
           <div className="h-px flex-1 bg-border" />
@@ -1221,7 +1213,7 @@ export function HelpDialog() {
           atCap={atCap}
           onAtCapChange={setAtCap}
           screenshot={
-            <ScreenshotField
+            false && <ScreenshotField
               outcome={screenshot}
               previewSrc={screenshotPreview}
               isCapturing={isCapturing}
@@ -1249,18 +1241,14 @@ export function HelpDialog() {
               onIncludeSystemInfoChange={setIncludeSystemInfo}
               bundle={debugBundle}
               bundleLoading={bundleLoading}
-              includeSession={includeSession && sessionChatId != null}
+              includeSession={false}
               onIncludeSessionChange={setIncludeSession}
               onSessionExpand={loadSessionBundle}
               includeCrashDumps={includeCrashDumps}
               onIncludeCrashDumpsChange={setIncludeCrashDumps}
               sessionUploaded={sessionUploaded}
               locked={isFiling}
-              sessionUnavailableReason={
-                sessionChatId == null
-                  ? t("home:report.sessionUnavailable")
-                  : undefined
-              }
+              sessionUnavailableReason="Chat sessions are not uploaded. Attach screenshots in the GitHub issue if needed."
             />
           }
         />

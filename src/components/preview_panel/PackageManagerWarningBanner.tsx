@@ -87,7 +87,7 @@ function PackageManagerWarningBannerContent({
   const handleOpenDocs = () => {
     void ipc.system.openExternalUrl(
       isPnpmMigrationWarning
-        ? "https://dyad.sh/docs/upgrades/pnpm-migration"
+        ? "https://github.com/ganguydhrubo/brightbuild#readme"
         : "https://pnpm.io/installation",
     );
   };

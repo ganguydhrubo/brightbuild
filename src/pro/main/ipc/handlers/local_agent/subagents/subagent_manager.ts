@@ -35,7 +35,8 @@ import type {
   SubagentThreadSummary,
 } from "@/ipc/types";
 import { isSubagentAcceptingMessages, isSubagentActive } from "@/ipc/types";
-import { isDyadProEnabled, type UserSettings } from "@/lib/schemas";
+import { isDyadProEnabled,
+  isDyadEngineEnabled, type UserSettings } from "@/lib/schemas";
 import { getChatInferenceSettings } from "@/ipc/services/chat_inference_settings";
 import { readSettings } from "@/main/settings";
 import { getDyadAppPath } from "@/paths/paths";
@@ -1920,6 +1921,11 @@ async function personaModelSettings(
 ) {
   const defaults = MODELS[persona];
   const settings = await getChatInferenceSettings(chatId, acceptedSettings);
+  // Brightbuild: without Brightbuild's cloud engine, sub-agents use the user's own
+  // selected model (e.g. Gemini with a free key) instead of fixed OpenAI models.
+  if (!isDyadEngineEnabled(settings)) {
+    return { ...settings };
+  }
   return {
     ...getAuxiliarySettings(settings),
     selectedModel: {
@@ -1943,12 +1949,15 @@ async function preflightPersonaModel(
     acceptedSettings,
   );
   const catalog = await getBuiltinLanguageModelCatalog();
-  const available = catalog.modelsByProvider[defaults.provider]?.some(
-    (model) => model.apiName === defaults.name,
-  );
+  const usesOwnModel = !isDyadEngineEnabled(settings);
+  const available =
+    usesOwnModel ||
+    catalog.modelsByProvider[defaults.provider]?.some(
+      (model) => model.apiName === defaults.name,
+    );
   if (!available) {
     throw new DyadError(
-      `${persona} requires ${defaults.name}, which is not currently available. Check your Dyad Pro model access and try again.`,
+      `${persona} requires ${defaults.name}, which is not currently available. Check your Brightbuild Pro model access and try again.`,
       DyadErrorKind.Precondition,
     );
   }
@@ -2336,8 +2345,8 @@ function assertPro(persona?: SubagentPersona): void {
   if (!isDyadProEnabled(readSettings())) {
     throw new DyadError(
       persona
-        ? `${persona} sub-agents require Dyad Pro.`
-        : "Sub-agents require Dyad Pro.",
+        ? `${persona} sub-agents require Brightbuild Pro.`
+        : "Sub-agents require Brightbuild Pro.",
       DyadErrorKind.Auth,
     );
   }
@@ -2714,7 +2723,7 @@ function watchEntitlement(
       threadId,
       "entitlement_revoked",
       null,
-      "Dyad Pro entitlement was revoked while this sub-agent was running.",
+      "Brightbuild Pro entitlement was revoked while this sub-agent was running.",
     ).catch((error) =>
       logger.error(
         `Failed to persist entitlement revocation for ${threadId}`,

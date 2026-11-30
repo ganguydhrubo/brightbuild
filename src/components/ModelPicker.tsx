@@ -12,7 +12,11 @@ import {
   requiresNewChatForModel,
 } from "@/shared/execution_backend";
 import { useSelectChat } from "@/hooks/useSelectChat";
-import { isDyadProEnabled, type LargeLanguageModel } from "@/lib/schemas";
+import {
+  isDyadProEnabled,
+  isDyadEngineEnabled,
+  type LargeLanguageModel,
+} from "@/lib/schemas";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -105,8 +109,7 @@ const PRO_PILL_CLASS = cn(
   "bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-600 bg-[length:200%_100%] animate-[shimmer_5s_ease-in-out_infinite] text-white",
 );
 
-const DYAD_PRO_UPGRADE_BASE_URL =
-  "https://www.dyad.sh/pro?utm_source=dyad-app&utm_medium=app";
+
 
 const NAVIGATION_SUBMENU_HOVER_PROPS = {
   openOnHover: true,
@@ -396,7 +399,8 @@ export function ModelPicker() {
   } = useLanguageModelProviders();
 
   const loading = modelsByProvidersLoading || providersLoading;
-  const dyadProEnabled = settings ? isDyadProEnabled(settings) : false;
+  // Brightbuild: only a real Brightbuild engine key counts here (no paid models shown).
+  const dyadProEnabled = settings ? isDyadEngineEnabled(settings) : false;
   // Ollama Models Hook
   const {
     models: ollamaModels,
@@ -489,8 +493,9 @@ export function ModelPicker() {
   };
 
   // Get auto provider models (if any)
+  // Brightbuild: Brightbuild's paid "auto" models are never listed.
   const catalogAutoModels =
-    !loading && modelsByProviders && modelsByProviders["auto"]
+    dyadProEnabled && !loading && modelsByProviders && modelsByProviders["auto"]
       ? modelsByProviders["auto"].filter((model) => {
           if (
             settings?.proModelUsage === "api-key" &&
@@ -832,7 +837,7 @@ export function ModelPicker() {
   };
 
   // Non-Pro users can still use any cloud model with their own API key, so a
-  // model is only locked when neither Dyad Pro nor a provider key can run it.
+  // model is only locked when neither Brightbuild Pro nor a provider key can run it.
   // Custom and local providers are never locked: Pro doesn't unlock those.
   // While settings/env vars are still loading we can't tell whether a key
   // exists, so fail open rather than flash a lock at env-var-configured users.
@@ -872,26 +877,12 @@ export function ModelPicker() {
     posthog.capture("model-picker:upgrade-click", {
       source: "unlock-all-footer",
     });
-    ipc.system.openExternalUrl(
-      `${DYAD_PRO_UPGRADE_BASE_URL}&utm_campaign=model-picker-unlock-all`,
-    );
     setOpen(false);
+    navigate({ to: "/settings" });
   };
 
-  const handleUnlockDialogUpgradeClick = () => {
-    if (!unlockTarget) {
-      return;
-    }
-    posthog.capture("model-picker:upgrade-click", {
-      source: "locked-model-dialog",
-      provider: unlockTarget.providerId,
-      model: unlockTarget.model.apiName,
-    });
-    ipc.system.openExternalUrl(
-      `${DYAD_PRO_UPGRADE_BASE_URL}&utm_campaign=model-picker-locked-model`,
-    );
-    setUnlockTarget(null);
-  };
+  // Brightbuild: unlocking means adding your own key or login.
+  const handleUnlockDialogUpgradeClick = () => handleUnlockDialogOwnKeyClick();
 
   const handleUnlockDialogOwnKeyClick = () => {
     if (!unlockTarget) {
@@ -1187,7 +1178,7 @@ export function ModelPicker() {
         aria-label={
           isFreeProviderRow
             ? `${model.displayName} — requires an API key from ${getProviderDisplayName(providerId)}`
-            : `${model.displayName} — requires Dyad Pro or an API key from ${getProviderDisplayName(providerId)}`
+            : `${model.displayName} — needs a login or an API key from ${getProviderDisplayName(providerId)}`
         }
         onClick={() => handleLockedModelClick(providerId, model)}
       >
@@ -1669,7 +1660,7 @@ export function ModelPicker() {
               <>
                 <div className="px-2 py-3 bg-gradient-to-r from-indigo-50 to-sky-50 dark:from-indigo-950/50 dark:to-sky-950/50">
                   <p className="text-sm text-indigo-700 dark:text-indigo-300 mb-2">
-                    Upgrade from Dyad Pro trial to unlock more models.
+                    Upgrade from Brightbuild Pro trial to unlock more models.
                   </p>
                   <Button
                     variant="outline"
@@ -1677,12 +1668,12 @@ export function ModelPicker() {
                     className="cursor-pointer w-full bg-indigo-600 hover:bg-indigo-700 text-white hover:text-white border-indigo-600"
                     onClick={() => {
                       ipc.system.openExternalUrl(
-                        "https://academy.dyad.sh/subscription",
+                        "https://github.com/ganguydhrubo/brightbuild#readme",
                       );
                       setOpen(false);
                     }}
                   >
-                    Upgrade to Dyad Pro
+                    Upgrade to Brightbuild Pro
                   </Button>
                 </div>
                 <DropdownMenuSeparator />
@@ -1953,8 +1944,8 @@ export function ModelPicker() {
               </>
             )}
 
-            {/* Upgrade footer for non-Pro users */}
-            {!isTrial && !dyadProEnabled && (
+            {/* Brightbuild: no upgrade footer. */}
+            {false && (
               <>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -1965,7 +1956,7 @@ export function ModelPicker() {
                   <div className="flex items-center gap-2 w-full">
                     <SparklesIcon className="size-3.5 text-indigo-600 dark:text-indigo-300 shrink-0" />
                     <span className="text-[13px] font-medium text-indigo-700 dark:text-indigo-300">
-                      Unlock all models with Dyad Pro
+                      Unlock all models with Brightbuild Pro
                     </span>
                   </div>
                 </DropdownMenuItem>
@@ -2014,29 +2005,20 @@ export function ModelPicker() {
             <>
               <DialogHeader>
                 <DialogTitle>
-                  Unlock {unlockTarget?.model.displayName} with Dyad Pro
+                  Connect {unlockTargetProviderName} to use{" "}
+                  {unlockTarget?.model.displayName}
                 </DialogTitle>
                 <DialogDescription>
-                  Dyad Pro gives you {unlockTarget?.model.displayName} and every
-                  other leading AI model with one subscription — no API keys
-                  needed.
+                  Sign in with your subscription or add your own{" "}
+                  {unlockTargetProviderName} API key in Settings.
                 </DialogDescription>
               </DialogHeader>
-              <div className="flex flex-col gap-3">
-                <Button
-                  className="cursor-pointer w-full"
-                  onClick={handleUnlockDialogUpgradeClick}
-                >
-                  Get Dyad Pro
-                </Button>
-                <button
-                  type="button"
-                  className="cursor-pointer text-sm text-primary hover:underline underline-offset-4"
-                  onClick={handleUnlockDialogOwnKeyClick}
-                >
-                  Or use your own {unlockTargetProviderName} API key
-                </button>
-              </div>
+              <Button
+                className="cursor-pointer w-full"
+                onClick={handleUnlockDialogOwnKeyClick}
+              >
+                Connect {unlockTargetProviderName}
+              </Button>
             </>
           )}
         </DialogContent>

@@ -16,7 +16,7 @@ import {
 /**
  * Getting the new instance onto HTTPS, if it can be had.
  *
- * A stock Coolify serves plain HTTP, so Dyad's API token — which carries root
+ * A stock Coolify serves plain HTTP, so Brightbuild's API token — which carries root
  * abilities and can read database connection strings — would cross the network
  * in the clear on every deploy, not just once at setup.
  *

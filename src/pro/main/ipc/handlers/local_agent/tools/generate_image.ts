@@ -124,7 +124,7 @@ export const generateImageTool: ToolDefinition<
   modifiesState: true,
   usesEngineEndpoint: true,
 
-  isEnabled: (ctx) => ctx.isDyadPro,
+  isEnabled: () => false, // Brightbuild: needs Brightbuild cloud engine
 
   getConsentPreview: (args) => `Generate image: "${args.prompt}"`,
 

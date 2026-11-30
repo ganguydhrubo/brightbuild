@@ -107,7 +107,8 @@ export function ProviderSettingsGrid() {
     <div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {providers
-          ?.filter((p) => p.type !== "local")
+          // Brightbuild: hide the paid Brightbuild Pro provider ("auto").
+          ?.filter((p) => p.type !== "local" && p.id !== "auto")
           .map((provider: LanguageModelProvider) => {
             const isCustom = provider.type === "custom";
 

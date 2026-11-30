@@ -12,6 +12,8 @@ import { hasDyadProKey } from "@/lib/schemas";
 import { useSettings } from "@/hooks/useSettings";
 
 export function ProBanner() {
+  // Brightbuild: free and open source, no paid upsells.
+  return null;
   const { settings } = useSettings();
 
   const [selectedBanner] = useState<"ai" | "smart">(() => {
@@ -31,13 +33,15 @@ export function ProBanner() {
 }
 
 export function SetupDyadProButton() {
+  // Brightbuild: free and open source, no paid upsells.
+  return null;
   const { t } = useTranslation("home");
   return (
     <button
       type="button"
       className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-primary hover:underline"
       onClick={() => {
-        ipc.system.openExternalUrl("https://academy.dyad.sh/settings");
+        ipc.system.openExternalUrl("https://github.com/ganguydhrubo/brightbuild#readme");
       }}
     >
       <KeyRound aria-hidden="true" className="size-3.5" />
@@ -47,13 +51,15 @@ export function SetupDyadProButton() {
 }
 
 export function AiAccessBanner() {
+  // Brightbuild: free and open source, no paid upsells.
+  return null;
   const { t } = useTranslation("home");
   return (
     <div
       className="w-full py-2 sm:py-2.5 md:py-3 rounded-lg bg-gradient-to-br from-white via-indigo-50 to-sky-100 dark:from-indigo-700 dark:via-indigo-700 dark:to-indigo-900 flex items-center justify-center relative overflow-hidden ring-1 ring-inset ring-black/5 dark:ring-white/10 shadow-sm cursor-pointer transition-all duration-200 hover:shadow-md hover:-translate-y-[1px]"
       onClick={() => {
         ipc.system.openExternalUrl(
-          "https://www.dyad.sh/pro?utm_source=dyad-app&utm_medium=app&utm_campaign=in-app-banner-ai-access",
+          "https://github.com/ganguydhrubo/brightbuild#readme",
         );
       }}
     >
@@ -72,7 +78,7 @@ export function AiAccessBanner() {
           </div>
           <button
             type="button"
-            aria-label="Subscribe to Dyad Pro"
+            aria-label="Subscribe to Brightbuild Pro"
             className="inline-flex items-center rounded-md bg-white/90 text-indigo-800 hover:bg-white shadow px-3 py-1.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-white/50"
           >
             {t("proBanner.getDyadPro")}
@@ -114,13 +120,15 @@ export function AiAccessBanner() {
 }
 
 export function SmartContextBanner() {
+  // Brightbuild: free and open source, no paid upsells.
+  return null;
   const { t } = useTranslation("home");
   return (
     <div
       className="w-full py-2 sm:py-2.5 md:py-3 rounded-lg bg-gradient-to-br from-emerald-50 via-emerald-100 to-emerald-200 dark:from-emerald-700 dark:via-emerald-700 dark:to-emerald-900 flex items-center justify-center relative overflow-hidden ring-1 ring-inset ring-emerald-900/10 dark:ring-white/10 shadow-sm cursor-pointer transition-all duration-200 hover:shadow-md hover:-translate-y-[1px]"
       onClick={() => {
         ipc.system.openExternalUrl(
-          "https://www.dyad.sh/pro?utm_source=dyad-app&utm_medium=app&utm_campaign=in-app-banner-smart-context",
+          "https://github.com/ganguydhrubo/brightbuild#readme",
         );
       }}
     >
@@ -144,7 +152,7 @@ export function SmartContextBanner() {
           </div>
           <button
             type="button"
-            aria-label="Get Dyad Pro"
+            aria-label="Get Brightbuild Pro"
             className="inline-flex items-center rounded-md bg-white/90 text-emerald-800 hover:bg-white shadow px-3 py-1.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-white/50"
           >
             {t("proBanner.getDyadPro")}

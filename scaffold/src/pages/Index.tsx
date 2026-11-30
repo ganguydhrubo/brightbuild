@@ -1,9 +1,10 @@
 // Starter page. Replace it with the real website the user asks for.
 import { SplitText, Reveal, Magnetic } from "@/components/motion";
+import { MadeWithBrightbuild } from "@/components/made-with-brightbuild";
 
 const Index = () => {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-50 via-white to-blue-100 px-6">
+    <main className="relative min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-sky-50 via-white to-blue-100 px-6">
       <div className="max-w-3xl text-center">
         <SplitText
           text="Your website starts here"
@@ -22,6 +23,9 @@ const Index = () => {
             </span>
           </Magnetic>
         </Reveal>
+      </div>
+      <div className="absolute bottom-0 inset-x-0">
+        <MadeWithBrightbuild />
       </div>
     </main>
   );

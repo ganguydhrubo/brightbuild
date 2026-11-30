@@ -8,6 +8,8 @@ import { useSidebar } from "@/components/ui/sidebar";
 const hideBannerAtom = atom(false);
 
 export function PrivacyBanner() {
+  // Brightbuild: free and open source, no paid upsells.
+  return null;
   const [hideBanner, setHideBanner] = useAtom(hideBannerAtom);
   const { settings, updateSettings } = useSettings();
   const { state: sidebarState } = useSidebar();
@@ -45,7 +47,7 @@ export function PrivacyBanner() {
             type="button"
             onClick={() => {
               ipc.system.openExternalUrl(
-                "https://dyad.sh/docs/policies/privacy-policy",
+                "https://github.com/ganguydhrubo/brightbuild#readme",
               );
             }}
             className="font-medium text-blue-600 hover:underline dark:text-blue-400"

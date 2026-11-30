@@ -14,6 +14,8 @@ import type { ReleaseChannel } from "@/lib/schemas";
 import { useTranslation } from "react-i18next";
 
 export function ReleaseChannelSelector() {
+  // Brightbuild: free and open source, no paid upsells.
+  return null;
   const { settings, updateSettings } = useSettings();
   const { t } = useTranslation("settings");
 
@@ -30,7 +32,7 @@ export function ReleaseChannelSelector() {
         action: {
           label: "Download Stable",
           onClick: () => {
-            ipc.system.openExternalUrl("https://dyad.sh/download");
+            ipc.system.openExternalUrl("https://github.com/ganguydhrubo/brightbuild#readme");
           },
         },
       });

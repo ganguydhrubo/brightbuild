@@ -7,8 +7,10 @@ interface AnnotatorOnlyForProProps {
 }
 
 export const AnnotatorOnlyForPro = ({ onGoBack }: AnnotatorOnlyForProProps) => {
+  // Brightbuild: free and open source, no paid upsells.
+  return null;
   const handleGetPro = () => {
-    ipc.system.openExternalUrl("https://dyad.sh/pro");
+    ipc.system.openExternalUrl("https://github.com/ganguydhrubo/brightbuild#readme");
   };
 
   return (
@@ -36,7 +38,7 @@ export const AnnotatorOnlyForPro = ({ onGoBack }: AnnotatorOnlyForProProps) => {
         </h2>
         <p className="text-muted-foreground mb-10 text-center max-w-md text-base leading-relaxed">
           Unlock the ability to annotate screenshots and enhance your workflow
-          with Dyad Pro.
+          with Brightbuild Pro.
         </p>
 
         {/* Get Pro Button */}
@@ -45,7 +47,7 @@ export const AnnotatorOnlyForPro = ({ onGoBack }: AnnotatorOnlyForProProps) => {
           size="lg"
           className="px-8 shadow-md hover:shadow-lg transition-all"
         >
-          Get Dyad Pro
+          Get Brightbuild Pro
         </Button>
       </div>
     </div>

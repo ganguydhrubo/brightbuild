@@ -58,6 +58,7 @@ import { SECTION_IDS, SETTING_IDS } from "@/lib/settingsSearchIndex";
 import { SubagentSettings } from "@/components/settings/SubagentSettings";
 import { RunTypeScriptForWholeProjectSwitch } from "@/components/RunTypeScriptForWholeProjectSwitch";
 import { WEBSITE_ONLY_MODE } from "@/lib/brightbuild";
+import { SubscriptionLogins } from "@/components/SubscriptionLogins";
 
 const hint = "text-[13px] leading-relaxed text-muted-foreground";
 
@@ -154,30 +155,12 @@ export default function SettingsPage() {
           <SettingsSection
             id={SECTION_IDS.providers}
             title="Model Providers"
-            description="Connect the AI providers Brightbuild uses to build and run your apps."
+            description="Sign in with your ChatGPT or Claude plan, or add an API key (a free Google Gemini key works)."
           >
+            <SubscriptionLogins />
             <ProviderSettingsGrid />
           </SettingsSection>
 
-          <SettingsSection
-            id={SECTION_IDS.telemetry}
-            title="Telemetry"
-            description="Anonymous usage data that helps improve Brightbuild."
-          >
-            <div id={SETTING_IDS.telemetry} className="space-y-1.5">
-              <TelemetrySwitch />
-              <p className={hint}>
-                This records anonymous usage data to improve the product.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
-              <span className="font-medium">Telemetry ID</span>
-              <span className="rounded-md border border-border/60 bg-muted/50 px-2 py-0.5 font-mono text-foreground">
-                {settings ? settings.telemetryUserId : "n/a"}
-              </span>
-            </div>
-          </SettingsSection>
 
           <SettingsSection
             id={SECTION_IDS.integrations}
@@ -261,10 +244,10 @@ export default function SettingsPage() {
             description="Early features that may not be stable yet. Enable at your own risk."
           >
             <div id={SETTING_IDS.enableShellTool}>
-              <ShellExperimentSwitch />
+              {/* Brightbuild: shell tool needs a paid cloud reviewer. */}
             </div>
             <div id={SETTING_IDS.enableCloudSandbox}>
-              <CloudSandboxExperimentSwitch />
+              {/* Brightbuild: cloud sandbox is a paid service. */}
             </div>
 
             <div id={SETTING_IDS.enableMultiWindow}>
@@ -274,7 +257,7 @@ export default function SettingsPage() {
               <NeonBranchProtectionSwitch />
             </div>
             <div id={SETTING_IDS.enableClaudeCodeSubscription}>
-              <ClaudeCodeSubscriptionExperimentSwitch />
+              {/* Brightbuild: Claude login lives under Model Providers. */}
             </div>
 
             <div id={SETTING_IDS.enableAppPreviewDomains}>
@@ -290,7 +273,7 @@ export default function SettingsPage() {
             </div>
 
             <div id={SETTING_IDS.autoApproveSafeMcpTools}>
-              <AutoApproveMcpSwitch />
+              {/* Brightbuild: MCP auto-approve needs a paid cloud classifier. */}
             </div>
 
             <div
@@ -417,7 +400,7 @@ export default function SettingsPage() {
               <div className="flex items-center gap-2">
                 <Switch
                   id="enable-code-explorer"
-                  aria-label="Enable code explorer (Pro)"
+                  aria-label="Enable code explorer"
                   checked={!!settings?.enableCodeExplorer}
                   onCheckedChange={(checked) => {
                     updateSettings({
@@ -426,7 +409,7 @@ export default function SettingsPage() {
                   }}
                 />
                 <Label htmlFor="enable-code-explorer">
-                  Enable code explorer (Pro)
+                  Enable code explorer
                 </Label>
               </div>
               <p className={hint}>

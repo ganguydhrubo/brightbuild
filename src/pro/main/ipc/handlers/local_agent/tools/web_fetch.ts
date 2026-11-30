@@ -88,8 +88,8 @@ export const webFetchTool: ToolDefinition<z.infer<typeof webFetchSchema>> = {
   defaultConsent: "always",
   usesEngineEndpoint: true,
 
-  // Requires Dyad Pro engine API
-  isEnabled: (ctx) => ctx.isDyadPro,
+  // Requires Brightbuild Pro engine API
+  isEnabled: () => false, // Brightbuild: needs Brightbuild cloud engine
 
   getConsentPreview: (args) => `Fetch URL: "${args.url}"`,
 

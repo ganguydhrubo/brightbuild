@@ -74,10 +74,10 @@
   "deleteItemTitle": "Supprimer {{itemType}}",
   "deleteItemConfirmation": "Voulez-vous vraiment supprimer «\u00a0{{itemName}}\u00a0»\u00a0? Cette action est irréversible.",
   "proBanner": {
-    "manageDyadPro": "Gérer Dyad Pro",
-    "alreadyHavePro": "Vous avez déjà Dyad Pro\u00a0? Ajoutez votre clé",
+    "manageDyadPro": "Gérer Brightbuild Pro",
+    "alreadyHavePro": "Vous avez déjà Brightbuild Pro\u00a0? Ajoutez votre clé",
     "accessLeadingModels": "Accédez aux meilleurs modèles d'IA avec un seul abonnement",
-    "getDyadPro": "Passer à Dyad Pro",
+    "getDyadPro": "Passer à Brightbuild Pro",
     "upTo3xCheaper": "Jusqu'à 3 fois moins cher",
     "byUsingSmartContext": "grâce au contexte intelligent"
   },
@@ -103,7 +103,7 @@
     "notSureWatchVideo": "Vous ne savez pas quoi faire\u00a0? Regardez la vidéo de prise en main ci-dessus",
     "setupGeminiApiKey": "Configurer la clé d'API Google Gemini",
     "setupOpenRouterApiKey": "Configurer la clé d'API OpenRouter",
-    "setupDyadPro": "Configurer Dyad Pro",
+    "setupDyadPro": "Configurer Brightbuild Pro",
     "accessAllModels": "Accédez à tous les modèles d'IA avec un seul abonnement",
     "setupOtherProviders": "Configurer d'autres fournisseurs d'IA",
     "openAiAnthropicMore": "OpenAI, Anthropic et bien d'autres",
@@ -499,8 +499,8 @@
       "addToChat": "Ajouter au chat",
       "closeAnnotator": "Fermer l'annotateur",
       "proFeatureTitle": "L'annotateur est une fonctionnalité Pro",
-      "proFeatureDescription": "Débloquez la possibilité d'annoter des captures d'écran et améliorez votre flux de travail avec Dyad Pro.",
-      "getDyadPro": "Passer à Dyad Pro"
+      "proFeatureDescription": "Débloquez la possibilité d'annoter des captures d'écran et améliorez votre flux de travail avec Brightbuild Pro.",
+      "getDyadPro": "Passer à Brightbuild Pro"
     },
     "retryRun": "Réessayer",
     "runAgain": "Relancer",

@@ -20,6 +20,8 @@ import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/lib/queryKeys";
 
 export function ProModeSelector() {
+  // Brightbuild: free and open source, no paid upsells.
+  return null;
   const { settings, updateSettings } = useSettings();
   const subscription = useSubscriptionAccount();
   const claudeStatus = useQuery({
@@ -53,14 +55,14 @@ export function ProModeSelector() {
           <Sparkles className="h-3.5 w-3.5" />
           <span className="font-medium">Pro</span>
         </TooltipTrigger>
-        <TooltipContent>Configure Dyad Pro settings</TooltipContent>
+        <TooltipContent>Configure Brightbuild Pro settings</TooltipContent>
       </Tooltip>
       <PopoverContent className="w-[26rem] max-w-[calc(100vw-2rem)] border-primary/20">
         <div className="space-y-4">
           <div className="space-y-1">
             <h4 className="font-medium flex items-center gap-1.5">
               <Sparkles className="h-4 w-4 text-primary" />
-              <span className="text-primary font-medium">Dyad Pro</span>
+              <span className="text-primary font-medium">Brightbuild Pro</span>
             </h4>
             <div className="h-px bg-gradient-to-r from-primary/50 via-primary/20 to-transparent" />
           </div>
@@ -69,7 +71,7 @@ export function ProModeSelector() {
               <a
                 className="inline-flex items-center justify-center gap-2 rounded-md border border-primary/30 bg-primary/10 px-3 py-2 text-sm font-medium text-primary shadow-sm transition-colors hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring cursor-pointer"
                 onClick={() => {
-                  ipc.system.openExternalUrl("https://dyad.sh/pro#ai");
+                  ipc.system.openExternalUrl("https://github.com/ganguydhrubo/brightbuild#readme");
                 }}
                 title="Visit dyad.sh/pro to unlock Pro features"
               >
@@ -132,7 +134,7 @@ export function ProModeSelector() {
                       void updateSettings({ proModelUsage: "pro" });
                   }}
                 >
-                  Dyad Pro credits
+                  Brightbuild Pro credits
                 </ToggleGroupItem>
                 <ToggleGroupItem value="api-key" className="text-xs">
                   Your API keys
@@ -142,8 +144,8 @@ export function ProModeSelector() {
           )}
           <SelectorRow
             id="pro-enabled"
-            label="Enable Dyad Pro"
-            tooltip="Uses your selected model usage source and Dyad Pro credits for Pro features."
+            label="Enable Brightbuild Pro"
+            tooltip="Uses your selected model usage source and Brightbuild Pro credits for Pro features."
             isTogglable={hasProKey}
             settingEnabled={Boolean(settings?.enableDyadPro)}
             toggle={toggleProEnabled}

@@ -111,8 +111,8 @@ export const webCrawlTool: ToolDefinition<z.infer<typeof webCrawlSchema>> = {
   defaultConsent: "ask",
   usesEngineEndpoint: true,
 
-  // Requires Dyad Pro engine API
-  isEnabled: (ctx) => ctx.isDyadPro,
+  // Requires Brightbuild Pro engine API
+  isEnabled: () => false, // Brightbuild: needs Brightbuild cloud engine
 
   getConsentPreview: (args) => `Crawl URL: "${args.url}"`,
 

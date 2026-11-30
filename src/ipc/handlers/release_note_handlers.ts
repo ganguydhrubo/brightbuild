@@ -22,10 +22,11 @@ export function registerReleaseNoteHandlers() {
 
       // For E2E tests, we don't want to check for release notes
       // or show release notes, as it interferes with the tests.
-      if (IS_TEST_BUILD) {
+      // Brightbuild: no in-app release notes (notes live on GitHub Releases).
+      if (IS_TEST_BUILD || version) {
         return { exists: false };
       }
-      const releaseNoteUrl = `https://www.dyad.sh/docs/releases/${version}`;
+      const releaseNoteUrl = `https://github.com/ganguydhrubo/brightbuild/releases/tag/v${version}`;
 
       logger.debug(`Checking for release note at: ${releaseNoteUrl}`);
 

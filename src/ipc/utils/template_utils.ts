@@ -1,3 +1,4 @@
+import { DEFAULT_TEMPLATE_ID } from "@/shared/templates";
 import {
   type Template,
   type ApiTemplate,
@@ -25,6 +26,9 @@ function convertApiTemplate(apiTemplate: ApiTemplate): Template {
 
 // Fetch templates from API with caching
 export async function fetchApiTemplates(): Promise<Template[]> {
+  // Brightbuild: no community templates (they came from Brightbuild's API).
+  return [];
+  // eslint-disable-next-line no-unreachable
   // Return cached data if available
   if (apiTemplatesCache) {
     return apiTemplatesCache;
@@ -72,7 +76,10 @@ export async function getTemplateOrThrow(
   templateId: string,
 ): Promise<Template> {
   const allTemplates = await getAllTemplates();
-  const template = allTemplates.find((template) => template.id === templateId);
+  // Brightbuild: old Brightbuild template choices fall back to the website starter.
+  const template =
+    allTemplates.find((template) => template.id === templateId) ??
+    allTemplates.find((template) => template.id === DEFAULT_TEMPLATE_ID);
   if (!template) {
     throw new Error(
       `Template ${templateId} not found. Please select a different template.`,

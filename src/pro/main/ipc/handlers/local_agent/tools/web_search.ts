@@ -178,8 +178,8 @@ export const webSearchTool: ToolDefinition<z.infer<typeof webSearchSchema>> = {
   defaultConsent: "ask",
   usesEngineEndpoint: true,
 
-  // Requires Dyad Pro engine API
-  isEnabled: (ctx) => ctx.isDyadPro,
+  // Requires Brightbuild Pro engine API
+  isEnabled: () => false, // Brightbuild: needs Brightbuild cloud engine
 
   getConsentPreview: (args) => `Search the web: "${args.query}"`,
 

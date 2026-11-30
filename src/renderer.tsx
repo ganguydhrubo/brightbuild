@@ -128,7 +128,11 @@ const posthogClient = posthog.init(
     autocapture: false,
     capture_exceptions: true,
     capture_pageview: false,
+    // Brightbuild: no telemetry is ever sent (the key belongs to Brightbuild).
+    opt_out_capturing_by_default: true,
+    disable_session_recording: true,
     before_send: (event) => {
+      if (event) return null;
       if (!isTelemetryOptedIn()) {
         console.debug("Telemetry not opted in, skipping event");
         return null;

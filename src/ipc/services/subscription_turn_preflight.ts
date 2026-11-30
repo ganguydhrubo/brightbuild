@@ -1,5 +1,5 @@
 import {
-  isDyadProEnabled,
+  isDyadEngineEnabled,
   type ModelSelection,
   type UserSettings,
 } from "@/lib/schemas";
@@ -66,7 +66,7 @@ export async function preflightSubscriptionTurn(
     await getCodexSubscriptionCredentials();
   let externalModelAdmission: ExternalModelAdmission | undefined;
   if (
-    isDyadProEnabled(settings) &&
+    isDyadEngineEnabled(settings) &&
     selections.some(
       (selection) =>
         (selection.connection === "subscription" &&
@@ -77,7 +77,7 @@ export async function preflightSubscriptionTurn(
     const apiKey = settings.providerSettings?.auto?.apiKey?.value;
     if (!apiKey)
       throw new DyadError(
-        "Connect Dyad Pro before using an external model.",
+        "Connect Brightbuild Pro before using an external model.",
         DyadErrorKind.Auth,
       );
     externalModelAdmission = await checkExternalModelAdmission(apiKey, signal);

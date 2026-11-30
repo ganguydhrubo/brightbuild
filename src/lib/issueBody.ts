@@ -361,7 +361,7 @@ function formatSettingsLines(
     `- Selected Model: ${field(`${model.provider}:${model.name}`)}`,
     `- Chat Mode: ${field(settings.selectedChatMode ?? "default")}`,
     `- Auto Approve Changes: ${settings.autoApproveChanges ?? "n/a"}`,
-    `- Dyad Pro Enabled: ${settings.enableDyadPro ?? "n/a"}`,
+    `- Brightbuild Pro Enabled: ${settings.enableDyadPro ?? "n/a"}`,
     `- Effort Level: ${field(selectedModel?.effortLevel ?? "medium")}`,
     `- Runtime Mode: ${field(settings.runtimeMode2 ?? "n/a")}`,
     `- Release Channel: ${field(settings.releaseChannel ?? "n/a")}`,

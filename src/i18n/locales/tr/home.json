@@ -74,10 +74,10 @@
   "deleteItemTitle": "{{itemType}} sil",
   "deleteItemConfirmation": "\"{{itemName}}\" öğesini silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
   "proBanner": {
-    "manageDyadPro": "Dyad Pro'yu Yönet",
-    "alreadyHavePro": "Dyad Pro'nuz var mı? Anahtarınızı ekleyin",
+    "manageDyadPro": "Brightbuild Pro'yu Yönet",
+    "alreadyHavePro": "Brightbuild Pro'nuz var mı? Anahtarınızı ekleyin",
     "accessLeadingModels": "Önde gelen AI modellerine tek planla erişin",
-    "getDyadPro": "Dyad Pro'yu Edinin",
+    "getDyadPro": "Brightbuild Pro'yu Edinin",
     "upTo3xCheaper": "3 kata kadar daha ucuz",
     "byUsingSmartContext": "Akıllı Bağlam kullanarak"
   },
@@ -103,7 +103,7 @@
     "notSureWatchVideo": "Ne yapacağınızdan emin değil misiniz? Yukarıdaki Başlarken videosunu izleyin",
     "setupGeminiApiKey": "Google Gemini API Anahtarını Kur",
     "setupOpenRouterApiKey": "OpenRouter API Anahtarını Kur",
-    "setupDyadPro": "Dyad Pro'yu Kur",
+    "setupDyadPro": "Brightbuild Pro'yu Kur",
     "accessAllModels": "Tüm AI modellerine tek planla erişin",
     "setupOtherProviders": "Diğer AI sağlayıcılarını kur",
     "openAiAnthropicMore": "OpenAI, Anthropic ve daha fazlası",
@@ -480,8 +480,8 @@
       "addToChat": "Sohbete Ekle",
       "closeAnnotator": "Açıklayıcıyı Kapat",
       "proFeatureTitle": "Açıklayıcı bir Pro Özelliğidir",
-      "proFeatureDescription": "Dyad Pro ile ekran görüntülerine açıklama ekleme yeteneğinin kilidini açın ve iş akışınızı geliştirin.",
-      "getDyadPro": "Dyad Pro'yu Edinin"
+      "proFeatureDescription": "Brightbuild Pro ile ekran görüntülerine açıklama ekleme yeteneğinin kilidini açın ve iş akışınızı geliştirin.",
+      "getDyadPro": "Brightbuild Pro'yu Edinin"
     },
     "testQueued": "Sırada",
     "testRunsQueued_one": "{{count}} çalıştırma sırada",

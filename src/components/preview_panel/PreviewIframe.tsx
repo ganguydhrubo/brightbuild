@@ -140,7 +140,8 @@ export const PreviewIframe = ({
   const { restartApp, refreshAppIframe } = useRunApp();
   const { settings, updateSettings } = useSettings();
   const { userBudget } = useUserBudgetInfo();
-  const isProMode = !!userBudget;
+  // Brightbuild: visual editing and annotator are free.
+  const isProMode = true;
   const queryClient = useQueryClient();
   const setSelectedComponentsPreview = useSetAtom(
     selectedComponentsPreviewAtom,
@@ -393,10 +394,10 @@ export const PreviewIframe = ({
           ? cloudSandboxStatus.lastErrorMessage.includes("Brightbuild stopped")
             ? cloudSandboxStatus.lastErrorMessage
             : cloudSandboxStatus.terminationReason === "credits_exhausted"
-              ? "This cloud sandbox was stopped because your Dyad Pro credits ran out. Add credits and start it again."
+              ? "This cloud sandbox was stopped because your Brightbuild Pro credits ran out. Add credits and start it again."
               : "This cloud sandbox was stopped because Brightbuild could not confirm billing. Please try starting it again."
           : cloudSandboxStatus.terminationReason === "credits_exhausted"
-            ? "This cloud sandbox was stopped because your Dyad Pro credits ran out. Add credits and start it again."
+            ? "This cloud sandbox was stopped because your Brightbuild Pro credits ran out. Add credits and start it again."
             : "This cloud sandbox was stopped because Brightbuild could not confirm billing. Please try starting it again.",
         source: "dyad-app",
       });
@@ -1655,7 +1656,7 @@ export const PreviewIframe = ({
                     : { width: `${deviceWidthConfig[deviceMode]}px` }
                 }
               >
-                {userBudget ? (
+                {true ? (
                   <Annotator
                     screenshotUrl={screenshotDataUrl}
                     onSubmit={addAttachments}

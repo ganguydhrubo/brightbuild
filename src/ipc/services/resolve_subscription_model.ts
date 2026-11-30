@@ -1,6 +1,6 @@
 import { getLanguageModelProviders } from "../shared/language_model_helpers";
 import {
-  isDyadProEnabled,
+  isDyadEngineEnabled,
   type ModelSelection,
   type UserSettings,
 } from "@/lib/schemas";
@@ -34,7 +34,7 @@ export async function resolveSubscriptionModel(
   }
   if (model.provider === "claude-code")
     return { ...identity, connection: "subscription" };
-  const proEnabled = isDyadProEnabled(settings);
+  const proEnabled = isDyadEngineEnabled(settings);
   const fallback = proEnabled
     ? { ...identity, connection: "pro" as const }
     : identity;

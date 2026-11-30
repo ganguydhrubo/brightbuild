@@ -39,7 +39,7 @@ import {
   getAiHeaders,
   DYAD_INTERNAL_REQUEST_ID_HEADER,
 } from "@/ipc/utils/provider_options";
-import { isDyadProEnabled } from "@/lib/schemas";
+import { isDyadEngineEnabled } from "@/lib/schemas";
 import {
   normalizeModelSelection,
   resolveDefaultModelSelection,
@@ -54,7 +54,7 @@ const logger = log.scope("compaction_handler");
 // quality at ~2x lower latency, which matters because compaction blocks the
 // turn mid-stream. Matches the durable Explorer persona model.
 // Non-Pro users keep their selected chat model — the pinned model is only
-// reachable through the Dyad Engine gateway.
+// reachable through the Brightbuild Engine gateway.
 const PRO_COMPACTION_MODEL = {
   provider: "openai",
   name: SMALL_MODEL_NAME,
@@ -208,7 +208,7 @@ export async function performCompaction(
           : await resolveDefaultModelSelection(storedSettings);
     // Stored connections describe an earlier turn, not this auxiliary request.
     const { connection: _connection, ...modelIdentity } = selectedModel;
-    const compactionModel = isDyadProEnabled(storedSettings)
+    const compactionModel = isDyadEngineEnabled(storedSettings)
       ? await resolveModelSelection({
           model: PRO_COMPACTION_MODEL,
           preferredEffortLevel:

@@ -28,50 +28,50 @@ export interface PromoMessageConfig {
 export const PROMO_MESSAGES: PromoMessageConfig[] = [
   {
     id: "pro-trial",
-    text: "Build more with Dyad Pro — free for 7 days.",
+    text: "Build more with Brightbuild Pro — free for 7 days.",
     cta: "Start Free Trial",
     target: { type: "trial-dialog" },
     weight: 3,
   },
   {
     id: "agent-mode",
-    text: "Let Dyad Pro fix bugs with Agent mode.",
-    cta: "Get Dyad Pro",
+    text: "Let Brightbuild Pro fix bugs with Agent mode.",
+    cta: "Get Brightbuild Pro",
     target: { type: "trial-dialog" },
     weight: 3,
   },
   {
     id: "custom-theme",
     text: "Give your app a unique look with AI theme generator.",
-    cta: "Get Dyad Pro",
+    cta: "Get Brightbuild Pro",
     target: { type: "trial-dialog" },
     weight: 2,
   },
   {
     id: "speech-to-text",
     text: "Tired of typing? Talk to Brightbuild with your voice.",
-    cta: "Get Dyad Pro",
+    cta: "Get Brightbuild Pro",
     target: { type: "trial-dialog" },
     weight: 3,
   },
   {
     id: "web-search",
     text: "Let Brightbuild use the web for fresh information and better builds.",
-    cta: "Get Dyad Pro",
+    cta: "Get Brightbuild Pro",
     target: { type: "trial-dialog" },
     weight: 2,
   },
   {
     id: "pro-tools",
-    text: "Recreate a website with Dyad Pro.",
-    cta: "Unlock Dyad Pro",
+    text: "Recreate a website with Brightbuild Pro.",
+    cta: "Unlock Brightbuild Pro",
     target: { type: "trial-dialog" },
     weight: 2,
   },
   {
     id: "all-models",
     text: "Access all the leading AI models in one subscription.",
-    cta: "Get Dyad Pro",
+    cta: "Get Brightbuild Pro",
     target: { type: "trial-dialog" },
     weight: 3,
   },
@@ -195,6 +195,8 @@ export function usePromoMessage(chatId?: number): PromoMessageState {
  * composer drops its own top border and corners while this is visible.
  */
 export function PromoMessage({ seed }: { seed: number }) {
+  // Brightbuild: free and open source, no paid upsells.
+  return null;
   const posthog = usePostHog();
   const [isTrialDialogOpen, setIsTrialDialogOpen] = useState(false);
   const [devMessageIndex, setDevMessageIndex] = useState<number | null>(null);

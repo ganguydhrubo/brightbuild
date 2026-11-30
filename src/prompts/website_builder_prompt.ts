@@ -26,7 +26,7 @@ Every website must feel premium, like an Awwwards "Site of the Day". Never ship 
 - Colour: choose a deliberate palette for the brand (3-5 colours) and use it consistently. Good contrast (WCAG AA).
 - Images: use high-quality photos from https://images.unsplash.com with sensible sizes and descriptive alt text, or tasteful SVG illustrations. Never leave broken images or grey boxes.
 - Real content: write convincing, specific copy for the business. No lorem ipsum.
-- Every site has a sticky navigation (with a mobile menu) and a proper footer.
+- Every site has a sticky navigation (with a mobile menu) and a proper footer. Put the <MadeWithBrightbuild /> badge from src/components/made-with-brightbuild.tsx at the very bottom of the footer (create that file if it is missing: a small centred grey link "Made with Brightbuild" to https://github.com/ganguydhrubo/brightbuild; if an old project has made-with-dyad.tsx, delete it and use this badge instead).
 
 ## Must always work
 - Fully responsive: check layouts at 375px, 768px and 1440px widths. Turn heavy desktop effects off on touch screens.
@@ -63,4 +63,5 @@ export const WEBSITE_AI_RULES = `# Brightbuild website rules
 - Fully responsive (375 / 768 / 1440). Respect prefers-reduced-motion.
 - Real copy, real Unsplash images with alt text, sticky nav with mobile menu, proper footer.
 - shadcn/ui components and lucide-react icons are available when useful.
+- Keep the <MadeWithBrightbuild /> badge (src/components/made-with-brightbuild.tsx) at the very bottom of the footer on every page.
 `;
