@@ -1,0 +1,54 @@
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: v24.13.1
+      - name: Install npm 11.8.0
+        run: npm install -g npm@11.8.0
+      - run: npm ci
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Type check (report only)
+        run: npm run ts:main
+        continue-on-error: true
+      - name: Build installer (unsigned)
+        run: npm run make
+        env:
+          NODE_OPTIONS: "--max-old-space-size=6144"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Collect installer
+        shell: bash
+        run: |
+          ls -R out/make | head -50
+          mkdir dist-release
+          cp out/make/squirrel.windows/x64/*Setup.exe dist-release/Brightbuild-Setup.exe
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Brightbuild-Setup
+          path: dist-release/Brightbuild-Setup.exe
+      - name: Publish GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist-release/Brightbuild-Setup.exe --clobber
+          else
+            gh release create "$TAG" dist-release/Brightbuild-Setup.exe --title "Brightbuild $VERSION" --notes "Windows installer. Download Brightbuild-Setup.exe and run it. The installer is not code-signed yet, so Windows SmartScreen may show a warning: click More info, then Run anyway."
+          fi

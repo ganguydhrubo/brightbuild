@@ -1,0 +1,20 @@
+Brightbuild
+Copyright (c) 2026 Dhrubojyoti Gangopadhyay.
+
+Brightbuild is a modified version of Dyad (https://github.com/dyad-sh/dyad).
+Changes: new name, logo and colour theme; release build setup.
+
+Original NOTICE from Dyad follows.
+
+Dyad
+Copyright (c) Dyad contributors.
+
+This product bundles dependencies that carry separate attribution requirements.
+
+mustardscript
+License: Apache-2.0
+Repository: https://github.com/mustardscript/mustardscript
+
+Playwright
+License: Apache-2.0
+Repository: https://github.com/microsoft/playwright
