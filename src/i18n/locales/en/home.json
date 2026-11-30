@@ -1,11 +1,11 @@
 {
   "openInNewWindow": "Open in New Window",
   "mentionFileInChat": "Mention file in chat",
-  "buildingApp": "Building your app",
-  "settingUp": "We're setting up your app with AI magic.",
+  "buildingApp": "Designing your website",
+  "settingUp": "We're setting up your website with AI magic.",
   "mightTakeMoment": "This might take a moment...",
-  "moreIdeas": "More ideas",
-  "buildMeA": "Build me a {{label}}",
+  "moreIdeas": "More website ideas",
+  "buildMeA": "Build me a {{label}} website",
   "failedCreateApp": "Failed to create app. {{error}}",
   "failedCreateChat": "Failed to create chat. {{error}}",
   "failedFinishSetup": "Failed to finish setting up the app. {{error}}",
@@ -82,7 +82,7 @@
     "byUsingSmartContext": "by using Smart Context"
   },
   "setup": {
-    "buildNewApp": "Build a new app",
+    "buildNewApp": "Build a new website",
     "setupDyad": "Setup Brightbuild",
     "installNodeJs": "1. Install Node.js (App Runtime)",
     "errorCheckingNode": "Error checking Node.js status. Try installing Node.js.",
@@ -279,7 +279,7 @@
     "exitVersionView": "Exit version view",
     "configure": "Configure",
     "security": "Security",
-    "publish": "Publish",
+    "publish": "Go Live",
     "tests": "Tests",
     "testQueued": "Queued",
     "testRunsQueued_one": "{{count}} run queued",

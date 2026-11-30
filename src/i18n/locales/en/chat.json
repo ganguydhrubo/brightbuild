@@ -121,7 +121,7 @@
     }
   },
   "dismissError": "Dismiss error",
-  "askDyadToBuild": "Ask Brightbuild to build...",
+  "askDyadToBuild": "Describe the website you want...",
   "cancelGeneration": "Cancel generation",
   "stoppingGeneration": "Stopping…",
   "cancellationEndingTestRun": "Ending the test run.",

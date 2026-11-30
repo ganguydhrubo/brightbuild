@@ -11,6 +11,7 @@ import { CHAT_MARKDOWN_GUIDANCE } from "./chat_markdown_prompt";
 import type { AppFrameworkType } from "@/lib/framework_constants";
 import type { AppBlueprintData } from "@/ipc/types/app_blueprint";
 
+import { WEBSITE_ONLY_PROMPT } from "./website_builder_prompt";
 const logger = log.scope("system_prompt");
 
 export const THINKING_PROMPT = `
@@ -755,7 +756,7 @@ When tools are used, provide a brief human-readable summary of the information g
 When tools are not used, simply state: **"Ok, looks like I don't need any tools, I can start building."**
 `;
 
-export const constructSystemPrompt = ({
+const constructSystemPromptInner = ({
   aiRules,
   chatMode = "build",
   enableTurboEditsV2,
@@ -940,3 +941,8 @@ export const readAiRules = async (dyadAppPath: string) => {
     return DEFAULT_AI_RULES;
   }
 };
+
+/** Brightbuild: every mode gets the website-only identity block first. */
+export const constructSystemPrompt = (
+  args: Parameters<typeof constructSystemPromptInner>[0],
+) => `${WEBSITE_ONLY_PROMPT}\n\n${constructSystemPromptInner(args)}`;

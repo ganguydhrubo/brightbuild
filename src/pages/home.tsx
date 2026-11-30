@@ -182,10 +182,10 @@ export default function HomePage() {
         <div className="w-full">
           <div className="mb-6 text-center">
             <h1 className="text-4xl font-semibold tracking-tight text-foreground">
-              What do you want to build?
+              What website shall we create?
             </h1>
             <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-muted-foreground">
-              Describe your idea. Brightbuild will turn it into a working app.
+              Describe your business in a sentence. Brightbuild designs a stunning, animated website and puts it live with one click.
             </p>
             <div className="mt-4 flex justify-center gap-3">
               <ImportAppButton

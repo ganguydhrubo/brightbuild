@@ -57,6 +57,7 @@ import { activeSettingsSectionAtom } from "@/atoms/viewAtoms";
 import { SECTION_IDS, SETTING_IDS } from "@/lib/settingsSearchIndex";
 import { SubagentSettings } from "@/components/settings/SubagentSettings";
 import { RunTypeScriptForWholeProjectSwitch } from "@/components/RunTypeScriptForWholeProjectSwitch";
+import { WEBSITE_ONLY_MODE } from "@/lib/brightbuild";
 
 const hint = "text-[13px] leading-relaxed text-muted-foreground";
 
@@ -195,12 +196,16 @@ export default function SettingsPage() {
             <div id={SETTING_IDS.cloudflare}>
               <CloudflareIntegration />
             </div>
-            <div id={SETTING_IDS.supabase}>
-              <SupabaseIntegration />
-            </div>
-            <div id={SETTING_IDS.neon}>
-              <NeonIntegration />
-            </div>
+            {!WEBSITE_ONLY_MODE && (
+              <>
+                <div id={SETTING_IDS.supabase}>
+                  <SupabaseIntegration />
+                </div>
+                <div id={SETTING_IDS.neon}>
+                  <NeonIntegration />
+                </div>
+              </>
+            )}
           </SettingsSection>
 
           <SettingsSection

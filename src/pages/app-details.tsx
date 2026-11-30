@@ -69,6 +69,7 @@ import { AssignAppsToCollectionDialog } from "@/components/AssignAppsToCollectio
 import { useTranslation } from "react-i18next";
 import { queryKeys } from "@/lib/queryKeys";
 import { appLogForwarder } from "@/lib/app_log_forwarder";
+import { WEBSITE_ONLY_MODE } from "@/lib/brightbuild";
 
 function UnavailableIntegrationCard({
   provider,
@@ -654,7 +655,7 @@ export default function AppDetailsPage() {
               <UnavailableIntegrationCard provider="neon" />
             )}
           {/* When no providerFilter, show both with existing mutual exclusion */}
-          {!providerFilter && (
+          {!providerFilter && !WEBSITE_ONLY_MODE && (
             <>
               {appId &&
                 !selectedApp?.neonProjectId &&
@@ -678,7 +679,7 @@ export default function AppDetailsPage() {
               )}
             </>
           )}
-          {appId && <CapacitorControls appId={appId} />}
+          {appId && !WEBSITE_ONLY_MODE && <CapacitorControls appId={appId} />}
           <AppUpgrades appId={appId} />
         </div>
 

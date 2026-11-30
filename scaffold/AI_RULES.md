@@ -1,19 +1,18 @@
-# Tech Stack
+# Brightbuild website rules
 
-- You are building a React application.
-- Use TypeScript.
-- Use React Router. KEEP the routes in src/App.tsx
-- Always put source code in the src folder.
-- Put pages into src/pages/
-- Put components into src/components/
-- The main page (default page) is src/pages/Index.tsx
-- UPDATE the main page to include the new components. OTHERWISE, the user can NOT see any components!
-- ALWAYS try to use the shadcn/ui library.
-- Tailwind CSS: always use Tailwind CSS for styling components. Utilize Tailwind classes extensively for layout, spacing, colors, and other design aspects.
+- This project is a marketing WEBSITE (not a web app). No logins, databases or server code.
+- React + TypeScript + Vite + Tailwind CSS. Pages in src/pages, components in src/components. Routes live in src/App.tsx.
+- The main page is src/pages/Index.tsx. Always update it so new sections are visible.
 
-Available packages and libraries:
+## Motion toolkit (already installed)
+- gsap + @gsap/react (useGSAP) + ScrollTrigger for scroll-driven animation.
+- lenis for smooth scrolling (set up in src/components/motion/SmoothScroll.tsx).
+- motion (import { motion } from "motion/react") for component animation and page transitions.
+- Ready-made helpers in src/components/motion/: Reveal, SplitText, Marquee, Magnetic, Parallax, SmoothScroll, CountUp.
+- three + @react-three/fiber + @react-three/drei are available for optional 3D hero scenes.
 
-- The lucide-react package is installed for icons.
-- You ALREADY have ALL the shadcn/ui components and their dependencies installed. So you don't need to install them again.
-- You have ALL the necessary Radix UI components installed.
-- Use prebuilt components from the shadcn/ui library after importing them. Note that these files shouldn't be edited, so make new components if you need to change them.
+## Quality rules
+- Premium, award-level design: expressive hero, scroll reveals, smooth scrolling, micro-interactions.
+- Fully responsive (375 / 768 / 1440). Respect prefers-reduced-motion.
+- Real copy, real Unsplash images with alt text, sticky nav with mobile menu, proper footer.
+- shadcn/ui components and lucide-react icons are available when useful.

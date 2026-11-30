@@ -99,3 +99,12 @@
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes bb-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
