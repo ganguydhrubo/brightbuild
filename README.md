@@ -25,10 +25,6 @@ npm run make
 
 The installer appears in `out/make/squirrel.windows/x64/`.
 
-## Credits and licence
+## Licence
 
-Brightbuild is a fork of [Dyad](https://github.com/dyad-sh/dyad) by Dyad Tech, Inc. and its contributors. It is not made by or endorsed by Dyad.
-
-- Code outside `src/pro/` is under the Apache License 2.0 (see `LICENSE` and `NOTICE`).
-- Code inside `src/pro/` is under the Functional Source License 1.1 (see `src/pro/LICENSE`). It does not allow selling this software as a commercial product that competes with Dyad.
-- "Dyad Pro" features shown in the app are Dyad's own paid service.
+See `LICENSE` and `NOTICE`.
