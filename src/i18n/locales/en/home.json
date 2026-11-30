@@ -24,7 +24,7 @@
   "selectingFolder": "Selecting folder...",
   "selectedFolder": "Selected folder:",
   "clearSelection": "Clear selection",
-  "copyToDyadApps": "Copy to the dyad-apps folder",
+  "copyToDyadApps": "Copy to the brightbuild-sites folder",
   "appNameExists": "An app with this name already exists. Please choose a different name:",
   "appName": "App name",
   "appNameOptional": "App name (optional)",

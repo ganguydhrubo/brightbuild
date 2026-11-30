@@ -32,5 +32,21 @@ export const DEFAULT_TEMPLATE = {
 const PORTAL_MINI_STORE_ID = "portal-mini-store";
 export const NEON_TEMPLATE_IDS = new Set<string>([PORTAL_MINI_STORE_ID]);
 
-// Brightbuild: website-only, so only the motion website starter is offered.
-export const localTemplatesData: Template[] = [DEFAULT_TEMPLATE];
+/**
+ * Brightbuild: extra website templates bundled with the app. Each one is a
+ * complete project in `scaffold-templates/<id>/`.
+ */
+export const BRIGHTBUILD_OVERLAY_TEMPLATE_IDS = new Set<string>(["velora"]);
+
+export const localTemplatesData: Template[] = [
+  DEFAULT_TEMPLATE,
+  {
+    id: "velora",
+    title: "Velora SaaS Launch",
+    description:
+      "A polished, animated launch website with pricing, about and contact pages. Based on the free MIT Velora UI template.",
+    imageUrl:
+      "https://raw.githubusercontent.com/ganguydhrubo/velora-ui/main/.github/screenshots/hero.webp",
+    isOfficial: true,
+  },
+];

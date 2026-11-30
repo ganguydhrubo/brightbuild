@@ -17,6 +17,8 @@ import {
 } from "../atoms/chatAtoms";
 import { ipc } from "@/ipc/types";
 
+import { isStreamActive } from "@/chat_stream/transition";
+import { WebsiteJourney, QuickChanges } from "./chat/WebsiteJourney";
 import { ChatHeader } from "./chat/ChatHeader";
 import { MessagesList } from "./chat/MessagesList";
 import { ChatInput } from "./chat/ChatInput";
@@ -102,6 +104,9 @@ export function ChatPanel({
     useVersionPreview(selectedAppId);
   const [terminalFitSignal, setTerminalFitSignal] = useState(0);
   const streamState = useChatStreamState(chatId) ?? { type: "idle" };
+  const journeyStreamState = useChatStreamState(chatId);
+  const isStreamingJourney =
+    !!journeyStreamState && isStreamActive(journeyStreamState);
   const chatStreamManager = useChatStreamManager();
   const { settings } = useSettings();
   const { selectedMode, selectedModel, setChatMode } = useChatMode(chatId);
@@ -264,6 +269,14 @@ export function ChatPanel({
           }
         }}
       />
+      {!isVersionPaneOpen && chatId && (
+        <WebsiteJourney
+          messages={messages}
+          isStreaming={isStreamingJourney}
+          isPreviewOpen={isPreviewOpen}
+          onOpenPreview={onTogglePreview}
+        />
+      )}
       <div className="flex flex-1 overflow-hidden">
         {!isVersionPaneOpen && (
           <div className="relative flex-1 min-w-0 overflow-hidden">
@@ -341,6 +354,12 @@ export function ChatPanel({
                       setPreviewMode("tests");
                       if (!isPreviewOpen) onTogglePreview();
                     }}
+                  />
+                  <QuickChanges
+                    visible={
+                      !isStreamingJourney &&
+                      messages.some((m) => m.role === "assistant")
+                    }
                   />
                   <ChatInput chatId={chatId} />
                 </motion.div>

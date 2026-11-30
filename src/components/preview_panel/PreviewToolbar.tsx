@@ -49,19 +49,12 @@ import type { Version } from "@/ipc/types";
 
 type ToolbarMode = Exclude<PreviewMode, "plan">;
 
+// Brightbuild: website builders only need to see the site and go live.
 const TAB_ORDER = [
   "preview",
-  "code",
   "publish",
-  "configure",
-  "problems",
-  "security",
-  "tests",
 ] as const satisfies readonly ToolbarMode[];
-const VERSION_TAB_ORDER = ["preview", "code"] as const satisfies readonly [
-  ToolbarMode,
-  ToolbarMode,
-];
+const VERSION_TAB_ORDER = ["preview"] as const satisfies readonly ToolbarMode[];
 
 const TAB_GAP_PX = 4;
 const ACTIVE_TAB_SPRING = {

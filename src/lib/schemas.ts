@@ -778,8 +778,9 @@ export function migrateStoredSettings(
 
   return {
     ...activeSettings,
-    selectedChatMode: migrateStoredChatMode(stored.selectedChatMode),
-    defaultChatMode: migrateStoredChatMode(stored.defaultChatMode),
+    // Brightbuild: no mode picker, always the agent.
+    selectedChatMode: "local-agent",
+    defaultChatMode: "local-agent",
     enableChatEventNotifications:
       stored.enableChatEventNotifications ??
       stored.enableChatCompletionNotifications,

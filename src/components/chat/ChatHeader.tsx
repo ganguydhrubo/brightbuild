@@ -206,7 +206,7 @@ export function ChatHeader({
 
       {/* Show uncommitted files banner when on a branch and there are uncommitted changes */}
       {/* Hide while streaming to avoid distracting the user */}
-      {!isVersionPaneOpen && branchInfo?.branch && !isStreaming && (
+      {false && !isVersionPaneOpen && branchInfo?.branch && !isStreaming && (
         <UncommittedFilesBanner appId={appId} />
       )}
 
@@ -235,6 +235,8 @@ export function ChatHeader({
         </div>
 
         <div className="flex items-center gap-1">
+          {/* Brightbuild: no terminal for website builders */}
+          {false && (
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger
@@ -262,6 +264,7 @@ export function ChatHeader({
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
+          )}
           <button
             data-testid="toggle-preview-panel-button"
             onClick={onTogglePreview}

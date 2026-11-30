@@ -5,6 +5,7 @@ import { copyDirectoryRecursive } from "../utils/file_utils";
 import { gitClone, getCurrentCommitHash } from "../utils/git_utils";
 import { readSettings } from "@/main/settings";
 import { getTemplateOrThrow } from "../utils/template_utils";
+import { BRIGHTBUILD_OVERLAY_TEMPLATE_IDS } from "@/shared/templates";
 import log from "electron-log";
 import { DyadError, DyadErrorKind } from "@/errors/dyad_error";
 
@@ -23,13 +24,37 @@ export async function createFromTemplate({
   // website starter, so always use the resolved template's id.
   const templateId = (await getTemplateOrThrow(wantedTemplateId)).id;
 
-  if (templateId === "react") {
-    const sourceScaffoldPath = path.join(__dirname, "..", "..", "scaffold");
-    const repoScaffoldPath = path.join(process.cwd(), "scaffold");
-    await copyDirectoryRecursive(
-      fs.existsSync(sourceScaffoldPath) ? sourceScaffoldPath : repoScaffoldPath,
-      fullAppPath,
+  if (
+    templateId === "react" ||
+    BRIGHTBUILD_OVERLAY_TEMPLATE_IDS.has(templateId)
+  ) {
+    const resolveBundled = (name: string) => {
+      const packaged = path.join(__dirname, "..", "..", name);
+      return fs.existsSync(packaged)
+        ? packaged
+        : path.join(process.cwd(), name);
+    };
+    if (templateId === "react") {
+      await copyDirectoryRecursive(resolveBundled("scaffold"), fullAppPath);
+      return;
+    }
+    // Brightbuild: bundled website template. A folder with its own
+    // package.json is a complete project; otherwise it is laid over the
+    // motion starter.
+    const templatePath = path.join(
+      resolveBundled("scaffold-templates"),
+      templateId,
     );
+    if (!fs.existsSync(templatePath)) {
+      throw new DyadError(
+        `Template ${templateId} files are missing`,
+        DyadErrorKind.NotFound,
+      );
+    }
+    if (!fs.existsSync(path.join(templatePath, "package.json"))) {
+      await copyDirectoryRecursive(resolveBundled("scaffold"), fullAppPath);
+    }
+    await copyDirectoryRecursive(templatePath, fullAppPath);
     return;
   }
 

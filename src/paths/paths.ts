@@ -18,7 +18,26 @@ export function getDefaultDyadAppsDirectory(): string {
     const electron = getElectron();
     return path.join(electron!.app.getPath("userData"), "dyad-apps");
   }
-  return path.join(os.homedir(), "dyad-apps");
+  return path.join(os.homedir(), BRIGHTBUILD_SITES_FOLDER);
+}
+
+// Brightbuild: websites live in ~/brightbuild-sites. Older installs used
+// ~/dyad-apps; app paths are stored relative to this folder, so moving the
+// folder once keeps every existing website working.
+const BRIGHTBUILD_SITES_FOLDER = "brightbuild-sites";
+const LEGACY_APPS_FOLDER = "dyad-apps";
+
+function moveLegacyAppsFolder(newDir: string): string {
+  if (IS_TEST_BUILD || fs.existsSync(newDir)) return newDir;
+  const legacyDir = path.join(os.homedir(), LEGACY_APPS_FOLDER);
+  if (!fs.existsSync(legacyDir)) return newDir;
+  try {
+    fs.renameSync(legacyDir, newDir);
+    return newDir;
+  } catch {
+    // A site may be open or running; keep using the old folder this time.
+    return legacyDir;
+  }
 }
 
 /**
@@ -26,7 +45,7 @@ export function getDefaultDyadAppsDirectory(): string {
  * but creates the directory the first time that this function is called
  */
 function resolveDefaultDyadAppsDirectory(): string {
-  const defaultDir = getDefaultDyadAppsDirectory();
+  const defaultDir = moveLegacyAppsFolder(getDefaultDyadAppsDirectory());
   if (!defaultDirCreated) {
     try {
       fs.mkdirSync(defaultDir, { recursive: true });
